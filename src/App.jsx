@@ -1,11 +1,12 @@
 import { Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/common/scrolltotop";
 import Navbar from "./components/common/navbar";
 import Footer from "./components/common/footer";
-import ScrollToTop from "./components/common/scrolltotop";
 import Home from "./components/mainpages/home";
 import CampaignsPage from "./components/mainpages/campaigns";
+import AboutPage from "./components/mainpages/about";
 
-const App = () => {
+export default function App() {
   return (
     <>
       <ScrollToTop />
@@ -13,10 +14,9 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/campaigns" element={<CampaignsPage />} />
+        <Route path="/about" element={<AboutPage />} />
       </Routes>
       <Footer />
     </>
   );
-};
-
-export default App;
+}
