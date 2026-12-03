@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FiUsers, FiMenu, FiX } from "react-icons/fi";
 
@@ -12,10 +12,26 @@ const links = [
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="absolute left-0 top-0 z-50 w-full">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+    <header
+      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
+        scrolled || open ? "bg-[#6f1030]/95 shadow-lg backdrop-blur" : "bg-transparent"
+      }`}
+    >
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between px-6 transition-all duration-300 ${
+          scrolled ? "py-3" : "py-6"
+        }`}
+      >
         <Link to="/" className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#b3204f] to-[#8e1540] text-white shadow-lg">
             <FiUsers size={22} />
@@ -65,8 +81,8 @@ const Navbar = () => {
       </div>
 
       <div
-        className={`overflow-hidden bg-[#6f1030]/95 backdrop-blur transition-all duration-300 lg:hidden ${
-          open ? "max-h-[600px] border-t border-white/10" : "max-h-0"
+        className={`overflow-y-auto transition-all duration-300 lg:hidden ${
+          open ? "max-h-[calc(100vh-80px)] border-t border-white/10" : "max-h-0"
         }`}
       >
         <div className="flex flex-col gap-1 px-6 py-4">
