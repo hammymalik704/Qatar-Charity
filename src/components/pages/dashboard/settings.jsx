@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { PageTitle, Panel, Note, Modal, Toolbar, btnClass } from "../../common/dashboardui";
+import { PageTitle, Panel, Note, TableToolbar, btnClass } from "../../common/dashboardui";
 
 const field =
   "w-full h-[42px] rounded-lg border border-[#1f2937] bg-white px-3 text-base text-[#111827] placeholder:text-[#6b7280] outline-none transition duration-300 hover:border-[#722f37] focus:border-[#722f37] focus:ring-2 focus:ring-[#722f37]/20";
 
 const label = "mb-1.5 block text-base text-[#374151]";
+
+const sections = ["Profile Settings", "Security Settings", "Preferences"];
 
 const profileFields = [
   { key: "name", label: "Full Name", type: "text", placeholder: "Enter your full name", auto: "name" },
@@ -49,8 +51,41 @@ export default function Settings() {
   const [prefs, setPrefs] = useState({ dark: false, email: true, sms: false });
   const [profileNote, setProfileNote] = useState(null);
   const [passNote, setPassNote] = useState(null);
-  const [passOpen, setPassOpen] = useState(false);
-  const [passDone, setPassDone] = useState(null);
+  const [query, setQuery] = useState("");
+  const [section, setSection] = useState("");
+
+  const q = query.trim().toLowerCase();
+  const has = (...values) =>
+    !q || values.some((value) => String(value).toLowerCase().includes(q));
+
+  const inSection = (name) => !section || section === name;
+
+  const showProfile =
+    inSection("Profile Settings") &&
+    has("Profile Settings", ...profileFields.map((f) => f.label));
+  const showSecurity =
+    inSection("Security Settings") &&
+    has("Security Settings", ...passwordFields.map((f) => f.label));
+  const prefsTitleHit = has("Preferences");
+  const shownPrefs = prefList.filter((p) => prefsTitleHit || has(p.label));
+  const showPrefs = inSection("Preferences") && shownPrefs.length > 0;
+
+  const visible = [showProfile, showSecurity, showPrefs].filter(Boolean).length;
+
+  const clearAll = () => {
+    setQuery("");
+    setSection("");
+  };
+
+  const toolbarFilters = [
+    {
+      key: "section",
+      label: "Section",
+      value: section,
+      options: sections,
+      onChange: setSection,
+    },
+  ];
 
   const saveProfile = (e) => {
     e.preventDefault();
@@ -69,95 +104,95 @@ export default function Settings() {
     if (pass.next === pass.current)
       return setPassNote({ tone: "error", text: "New password must be different from the current one." });
     setPass({ current: "", next: "", confirm: "" });
-    setPassNote(null);
-    setPassOpen(false);
-    setPassDone({ tone: "success", text: "Password updated." });
+    setPassNote({ tone: "success", text: "Password updated." });
   };
 
   return (
     <div>
       <PageTitle>Settings</PageTitle>
 
-      <Toolbar>
-        <button
-          type="button"
-          onClick={() => {
-            setPassNote(null);
-            setPassDone(null);
-            setPassOpen(true);
-          }}
-          className={`${btnClass} bg-[#155dfc] text-white hover:bg-[#1447e6]`}
-        >
-          Change Password
-        </button>
-      </Toolbar>
-
-      <Note note={passDone} className="-mt-3 mb-6" />
+      <TableToolbar
+        query={query}
+        onQuery={setQuery}
+        filters={toolbarFilters}
+        shown={visible}
+        total={sections.length}
+        onClear={clearAll}
+        placeholder="Search settings..."
+      />
 
       <div className="space-y-6">
-        <Panel title="Profile Settings">
-          <form onSubmit={saveProfile} noValidate className="space-y-4">
-            <Fields
-              list={profileFields}
-              values={profile}
-              onChange={(k, v) => {
-                setProfile((p) => ({ ...p, [k]: v }));
-                setProfileNote(null);
-              }}
-            />
+        {visible === 0 && (
+          <Panel>
+            <p className="text-base text-[#4b5563]">No settings match your search.</p>
+          </Panel>
+        )}
+
+        {showProfile && (
+          <Panel title="Profile Settings">
+            <form onSubmit={saveProfile} noValidate className="space-y-4">
+              <Fields
+                list={profileFields}
+                values={profile}
+                onChange={(k, v) => {
+                  setProfile((p) => ({ ...p, [k]: v }));
+                  setProfileNote(null);
+                }}
+              />
+              <div>
+                <button type="submit" className={`${btnClass} bg-[#4e3427] text-white hover:bg-[#3b261c]`}>
+                  Save Changes
+                </button>
+                <Note note={profileNote} />
+              </div>
+            </form>
+          </Panel>
+        )}
+
+        {showSecurity && (
+          <Panel title="Security Settings" delay={100}>
+            <form onSubmit={savePass} noValidate className="space-y-4">
+              <Fields
+                list={passwordFields}
+                values={pass}
+                onChange={(k, v) => {
+                  setPass((p) => ({ ...p, [k]: v }));
+                  setPassNote(null);
+                }}
+              />
+              <div>
+                <button type="submit" className={`${btnClass} bg-[#155dfc] text-white hover:bg-[#1447e6]`}>
+                  Update Password
+                </button>
+                <Note note={passNote} />
+              </div>
+            </form>
+          </Panel>
+        )}
+
+        {showPrefs && (
+          <Panel title="Preferences" delay={200}>
             <div>
-              <button type="submit" className={`${btnClass} bg-[#4e3427] text-white hover:bg-[#3b261c]`}>
-                Save Changes
-              </button>
-              <Note note={profileNote} />
+              {shownPrefs.map((p) => (
+                <label
+                  key={p.key}
+                  htmlFor={`pref-${p.key}`}
+                  className="-mx-3 flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-base text-[#374151] transition duration-300 hover:bg-[#f3efec]"
+                >
+                  {p.label}
+                  <input
+                    id={`pref-${p.key}`}
+                    type="checkbox"
+                    checked={prefs[p.key]}
+                    onChange={() => setPrefs((s) => ({ ...s, [p.key]: !s[p.key] }))}
+                    className="size-5 cursor-pointer accent-[#155dfc]"
+                  />
+                </label>
+              ))}
             </div>
-          </form>
-        </Panel>
-
-
-        <Panel title="Preferences" delay={100}>
-          <div>
-            {prefList.map((p) => (
-              <label
-                key={p.key}
-                htmlFor={`pref-${p.key}`}
-                className="-mx-3 flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-base text-[#374151] transition duration-300 hover:bg-[#f3efec]"
-              >
-                {p.label}
-                <input
-                  id={`pref-${p.key}`}
-                  type="checkbox"
-                  checked={prefs[p.key]}
-                  onChange={() => setPrefs((s) => ({ ...s, [p.key]: !s[p.key] }))}
-                  className="size-5 cursor-pointer accent-[#155dfc]"
-                />
-              </label>
-            ))}
-          </div>
-        </Panel>
+          </Panel>
+        )}
       </div>
-
-      <Modal open={passOpen} onClose={() => setPassOpen(false)} title="Security Settings">
-        <form onSubmit={savePass} noValidate className="space-y-4">
-            <Fields
-              list={passwordFields}
-              values={pass}
-              onChange={(k, v) => {
-                setPass((p) => ({ ...p, [k]: v }));
-                setPassNote(null);
-              }}
-            />
-            <Note note={passNote} className="" />
-            <div className="flex justify-end gap-3 pt-2">
-              <button type="button" onClick={() => setPassOpen(false)} className={`${btnClass} bg-[#f3f4f6] text-[#1e293b] hover:bg-[#e5e7eb]`}>
-                Cancel
-              </button>
-              <button type="submit" className={`${btnClass} bg-[#155dfc] text-white hover:bg-[#1447e6]`}>
-                Update Password
-              </button>
-            </div>
-          </form>
-      </Modal>
     </div>
   );
 }
