@@ -151,7 +151,6 @@ export default function Donations() {
           <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
             Donation Transactions
           </h3>
-
           <div className="mt-4">
             <TableToolbar
               query={query}

@@ -129,68 +129,68 @@ export default function Settings() {
         )}
 
         {showProfile && (
-          <Panel title="Profile Settings">
-            <form onSubmit={saveProfile} noValidate className="space-y-4">
-              <Fields
-                list={profileFields}
-                values={profile}
-                onChange={(k, v) => {
-                  setProfile((p) => ({ ...p, [k]: v }));
-                  setProfileNote(null);
-                }}
-              />
-              <div>
-                <button type="submit" className={`${btnClass} bg-[#4e3427] text-white hover:bg-[#3b261c]`}>
-                  Save Changes
-                </button>
-                <Note note={profileNote} />
-              </div>
-            </form>
-          </Panel>
+        <Panel title="Profile Settings">
+          <form onSubmit={saveProfile} noValidate className="space-y-4">
+            <Fields
+              list={profileFields}
+              values={profile}
+              onChange={(k, v) => {
+                setProfile((p) => ({ ...p, [k]: v }));
+                setProfileNote(null);
+              }}
+            />
+            <div>
+              <button type="submit" className={`${btnClass} bg-[#4e3427] text-white hover:bg-[#3b261c]`}>
+                Save Changes
+              </button>
+              <Note note={profileNote} />
+            </div>
+          </form>
+        </Panel>
         )}
 
         {showSecurity && (
-          <Panel title="Security Settings" delay={100}>
-            <form onSubmit={savePass} noValidate className="space-y-4">
-              <Fields
-                list={passwordFields}
-                values={pass}
-                onChange={(k, v) => {
-                  setPass((p) => ({ ...p, [k]: v }));
-                  setPassNote(null);
-                }}
-              />
-              <div>
-                <button type="submit" className={`${btnClass} bg-[#155dfc] text-white hover:bg-[#1447e6]`}>
-                  Update Password
-                </button>
-                <Note note={passNote} />
-              </div>
-            </form>
-          </Panel>
+        <Panel title="Security Settings" delay={100}>
+          <form onSubmit={savePass} noValidate className="space-y-4">
+            <Fields
+              list={passwordFields}
+              values={pass}
+              onChange={(k, v) => {
+                setPass((p) => ({ ...p, [k]: v }));
+                setPassNote(null);
+              }}
+            />
+            <div>
+              <button type="submit" className={`${btnClass} bg-[#155dfc] text-white hover:bg-[#1447e6]`}>
+                Update Password
+              </button>
+              <Note note={passNote} />
+            </div>
+          </form>
+        </Panel>
         )}
 
         {showPrefs && (
-          <Panel title="Preferences" delay={200}>
-            <div>
-              {shownPrefs.map((p) => (
-                <label
-                  key={p.key}
-                  htmlFor={`pref-${p.key}`}
-                  className="-mx-3 flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-base text-[#374151] transition duration-300 hover:bg-[#f3efec]"
-                >
-                  {p.label}
-                  <input
-                    id={`pref-${p.key}`}
-                    type="checkbox"
-                    checked={prefs[p.key]}
-                    onChange={() => setPrefs((s) => ({ ...s, [p.key]: !s[p.key] }))}
-                    className="size-5 cursor-pointer accent-[#155dfc]"
-                  />
-                </label>
-              ))}
-            </div>
-          </Panel>
+        <Panel title="Preferences" delay={200}>
+          <div>
+            {shownPrefs.map((p) => (
+              <label
+                key={p.key}
+                htmlFor={`pref-${p.key}`}
+                className="-mx-3 flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-base text-[#374151] transition duration-300 hover:bg-[#f3efec]"
+              >
+                {p.label}
+                <input
+                  id={`pref-${p.key}`}
+                  type="checkbox"
+                  checked={prefs[p.key]}
+                  onChange={() => setPrefs((s) => ({ ...s, [p.key]: !s[p.key] }))}
+                  className="size-5 cursor-pointer accent-[#155dfc]"
+                />
+              </label>
+            ))}
+          </div>
+        </Panel>
         )}
       </div>
     </div>
