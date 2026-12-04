@@ -54,7 +54,7 @@ export default function Sponsorship() {
                   <div className="flex size-14 items-center justify-center rounded-full bg-[#fce4ee] text-[#b02f5c] transition duration-500 group-hover:scale-110 group-hover:bg-[#b02f5c] group-hover:text-white">
                     <Icon className="size-6" />
                   </div>
-                  <h3 className="mt-5 text-xl font-semibold text-[#1e293b]">
+                  <h3 className="mt-5 text-lg sm:text-xl font-semibold text-[#1e293b]">
                     {card.title}
                   </h3>
                   <p className="mt-3 text-[17px] leading-6 text-[#4b5563]">

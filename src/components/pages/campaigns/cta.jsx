@@ -17,8 +17,8 @@ const Cta = () => {
 
         <Reveal animation="zoom" delay={300} className="mt-8">
           <Link
-            to="/donate"
-            className="inline-block rounded-full bg-[#f3eeea] px-8 py-3.5 text-lg font-semibold text-[#722f37] shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-white hover:shadow-2xl"
+            to="/campaigns"
+            className="inline-block rounded-full bg-[#f3eeea] px-5 sm:px-8 py-3.5 text-lg font-semibold text-[#722f37] shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-white hover:shadow-2xl"
           >
             Donate Now
           </Link>

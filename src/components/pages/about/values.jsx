@@ -103,7 +103,7 @@ function Oversight() {
   };
 
   return (
-    <section className="overflow-x-clip bg-linear-to-b from-white to-[#f9fafb] pb-16 pt-20">
+    <section id="oversight" className="scroll-mt-20 overflow-x-clip bg-linear-to-b from-white to-[#f9fafb] pb-16 pt-20">
       <div className="mx-auto max-w-[1168px] px-4 text-center">
         <Reveal animation="down">
           <h2 className="text-3xl font-bold text-[#8b1538] sm:text-4xl">
@@ -152,7 +152,7 @@ function Oversight() {
                   <div className="absolute inset-0 bg-linear-to-b from-[#8b1538]/30 via-[#722f37]/40 to-[#3b1020]/60" />
                   <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-white sm:px-12">
                     <Icon className="mb-6 size-16" />
-                    <h3 className="mb-3 text-2xl font-bold">{slide.title}</h3>
+                    <h3 className="mb-3 text-xl sm:text-2xl font-bold">{slide.title}</h3>
                     <p className="text-base leading-relaxed text-white/95 sm:text-lg">
                       {slide.text}
                     </p>
@@ -195,7 +195,7 @@ export default function Values() {
           <div className="mx-auto mt-14 grid max-w-[1035px] grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
             <Reveal animation="left" className="h-full">
               <div className="h-full cursor-default rounded-3xl bg-white p-8 shadow-lg transition duration-500 hover:-translate-y-2 hover:shadow-2xl">
-                <h3 className="mb-3 text-2xl font-semibold text-[#8b1538]">
+                <h3 className="mb-3 text-xl sm:text-2xl font-semibold text-[#8b1538]">
                   Mission
                 </h3>
                 <p className="text-base leading-relaxed text-[#4b5563]">
@@ -207,7 +207,7 @@ export default function Values() {
             </Reveal>
             <Reveal animation="right" delay={150} className="h-full">
               <div className="h-full cursor-default rounded-3xl bg-white p-8 shadow-lg transition duration-500 hover:-translate-y-2 hover:shadow-2xl">
-                <h3 className="mb-3 text-2xl font-semibold text-[#8b1538]">
+                <h3 className="mb-3 text-xl sm:text-2xl font-semibold text-[#8b1538]">
                   Vision
                 </h3>
                 <p className="text-base leading-relaxed text-[#4b5563]">
@@ -233,7 +233,7 @@ export default function Values() {
                     className={`flex h-full cursor-default flex-col items-center rounded-3xl bg-linear-to-br ${item.gradient} p-8 text-center text-white shadow-xl transition duration-500 hover:-translate-y-2 hover:shadow-2xl`}
                   >
                     <Icon className="mb-5 size-14 animate-bounce" />
-                    <h3 className="mb-2 text-2xl font-bold">{item.title}</h3>
+                    <h3 className="mb-2 text-xl sm:text-2xl font-bold">{item.title}</h3>
                     <p className="text-base leading-relaxed text-white/90">
                       {item.text}
                     </p>
@@ -260,7 +260,7 @@ export default function Values() {
                     <div className="flex size-20 items-center justify-center rounded-full border-[3px] border-[#8b1538] bg-[#8b1538]/10 text-[#8b1538] shadow-lg transition duration-300 group-hover:-translate-y-2 group-hover:bg-[#8b1538] group-hover:text-white group-hover:shadow-xl">
                       <Icon className="size-10" />
                     </div>
-                    <h3 className="mt-6 text-xl font-semibold text-[#1e293b]">
+                    <h3 className="mt-6 text-lg sm:text-xl font-semibold text-[#1e293b]">
                       {step.title}
                     </h3>
                     <p className="mt-3 px-2 text-base leading-normal text-[#4b5563]">

@@ -42,16 +42,16 @@ const card =
 const fieldBase =
   "w-full rounded-xl border border-[#e0d6d1] bg-white text-lg text-[#111827] outline-none transition duration-300 placeholder:text-[#8a7f7b] hover:border-[#c9a5a8] focus:border-[#722f37] focus:ring-4 focus:ring-[#722f37]/10";
 
-const inputClass = `${fieldBase} h-[50px] pl-12 pr-4`;
+const inputClass = `${fieldBase} h-12 sm:h-[50px] pl-12 pr-4`;
 
-const selectClass = `${fieldBase} h-[47px] cursor-pointer appearance-none pl-5 pr-12 text-xl`;
+const selectClass = `${fieldBase} h-[47px] cursor-pointer appearance-none pl-5 pr-12 text-lg sm:text-xl`;
 
 const iconClass =
-  "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-xl text-[#8a7f7b]";
+  "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg sm:text-xl text-[#8a7f7b]";
 
 function Title({ icon: Icon, children }) {
   return (
-    <div className="flex items-center gap-3 font-serif text-xl text-[#6b2d35]">
+    <div className="flex items-center gap-3 font-serif text-lg sm:text-xl text-[#6b2d35]">
       <Icon className="size-6 shrink-0" />
       <h3>{children}</h3>
     </div>
@@ -216,7 +216,7 @@ export default function ConsultModal({ open, onClose }) {
           <div className="relative flex items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/25 transition duration-300 hover:scale-110 hover:bg-white/35">
-                <FaHandHoldingHeart className="text-2xl text-white" />
+                <FaHandHoldingHeart className="text-xl sm:text-2xl text-white" />
               </div>
               <div>
                 <h2
@@ -484,14 +484,14 @@ export default function ConsultModal({ open, onClose }) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="inline-flex h-[50px] items-center justify-center gap-3 rounded-xl border border-[#e0d6d1] bg-white px-8 text-lg text-[#722f37] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f9eff0] hover:shadow-md"
+                    className="inline-flex h-12 sm:h-[50px] items-center justify-center gap-3 rounded-xl border border-[#e0d6d1] bg-white px-5 sm:px-8 text-lg text-[#722f37] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f9eff0] hover:shadow-md"
                   >
                     <LuX className="size-5" />
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="group inline-flex h-[49px] items-center justify-center gap-3 self-center rounded-xl bg-[#722f37] px-8 text-lg font-medium text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#8b1538] hover:shadow-xl sm:self-auto"
+                    className="group inline-flex h-[49px] items-center justify-center gap-3 self-center rounded-xl bg-[#722f37] px-5 sm:px-8 text-lg font-medium text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#8b1538] hover:shadow-xl sm:self-auto"
                   >
                     <LuSend className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1" />
                     Submit via WhatsApp

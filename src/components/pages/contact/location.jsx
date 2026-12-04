@@ -69,7 +69,7 @@ export default function Location() {
       <div className="mx-auto w-full max-w-[1410px] px-4 sm:px-6">
         <div className="text-center">
           <Reveal animation="zoom">
-            <div className="flex items-center justify-center gap-3 text-xl font-medium uppercase tracking-wide text-[#8b1538]">
+            <div className="flex items-center justify-center gap-3 text-lg sm:text-xl font-medium uppercase tracking-wide text-[#8b1538]">
               <span className="h-0.5 w-8 bg-[#8b1538] sm:w-12" />
               <span>Location</span>
               <span className="h-0.5 w-8 bg-[#8b1538] sm:w-12" />
@@ -119,7 +119,7 @@ export default function Location() {
                           <FaExclamationTriangle className="size-7" />
                         )}
                       </div>
-                      <h3 className="mt-5 text-xl font-bold text-[#111827]">
+                      <h3 className="mt-5 text-lg sm:text-xl font-bold text-[#111827]">
                         {status === "offline"
                           ? "No internet connection"
                           : "The map is taking too long to load"}
@@ -151,7 +151,7 @@ export default function Location() {
 
               <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="text-2xl font-semibold leading-8 text-[#111827]">
+                  <h3 className="text-xl sm:text-2xl font-semibold leading-8 text-[#111827]">
                     Headquarters
                   </h3>
                   <p className="mt-1 text-lg leading-6 text-[#4b5563]">

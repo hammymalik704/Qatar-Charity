@@ -97,7 +97,7 @@ const Faq = () => {
   const toggle = (index) => setOpenIndex(openIndex === index ? -1 : index);
 
   return (
-    <section className="overflow-x-clip bg-white px-4 pb-16 pt-24">
+    <section id="faq" className="scroll-mt-20 overflow-x-clip bg-white px-4 pb-16 pt-24">
       <div className="mx-auto w-full max-w-[1600px] text-center">
         <Reveal animation="zoom" className="flex justify-center">
           <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-gradient-to-br from-[#8b1538] to-[#b52d5c] text-white shadow-xl shadow-[#8b1538]/30 transition-transform duration-300 hover:scale-110">
@@ -129,7 +129,7 @@ const Faq = () => {
                     : "bg-white text-[#1e293b] shadow-[0_6px_20px_rgba(0,0,0,0.07)] hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
                 }`}
               >
-                <span className="text-2xl leading-none">{item.icon}</span>
+                <span className="text-xl sm:text-2xl leading-none">{item.icon}</span>
                 <span>{item.label}</span>
               </button>
             ))}
@@ -201,7 +201,7 @@ const Faq = () => {
               </p>
               <Link
                 to="/contact"
-                className="mt-7 inline-block rounded-xl bg-white px-8 py-4 text-[17px] font-semibold text-[#8b1538] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+                className="mt-7 inline-block rounded-xl bg-white px-5 sm:px-8 py-3 sm:py-4 text-[17px] font-semibold text-[#8b1538] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
               >
                 Contact Support
               </Link>

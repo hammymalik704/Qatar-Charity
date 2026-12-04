@@ -75,7 +75,7 @@ const Process = () => {
                     {step.number}
                   </span>
                 </div>
-                <h3 className="mt-5 text-xl font-semibold text-[#4e3427]">{step.title}</h3>
+                <h3 className="mt-5 text-lg sm:text-xl font-semibold text-[#4e3427]">{step.title}</h3>
                 <p className="mt-2 px-2 text-[15px] text-[#7a6558]">{step.text}</p>
               </div>
             </Reveal>
@@ -108,8 +108,8 @@ const Process = () => {
 
             <Reveal animation="zoom" delay={200} className="flex justify-center">
               <div className="flex h-[260px] w-[260px] flex-col items-center justify-center rounded-3xl bg-gradient-to-br from-[#8b1538] to-[#543a2c] px-6 text-center text-white shadow-xl shadow-[#8b1538]/25 transition-transform duration-300 hover:scale-105">
-                <p className="text-5xl font-bold leading-none">100%</p>
-                <p className="mt-2 text-xl font-semibold leading-7">Transparent Donation Tracking</p>
+                <p className="text-3xl sm:text-5xl font-bold leading-none">100%</p>
+                <p className="mt-2 text-lg sm:text-xl font-semibold leading-7">Transparent Donation Tracking</p>
                 <p className="mt-2 text-[15px] text-white/80">From donor to beneficiary</p>
               </div>
             </Reveal>
@@ -118,8 +118,8 @@ const Process = () => {
 
         <Reveal animation="up" className="mt-12 flex flex-col items-center text-center">
           <Link
-            to="/donate"
-            className="rounded-xl bg-[#8b1538] px-10 py-3 text-[17px] font-semibold text-white shadow-lg shadow-[#8b1538]/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#a01b48] hover:shadow-xl"
+            to="/campaigns"
+            className="rounded-xl bg-[#8b1538] px-6 sm:px-10 py-3 text-[17px] font-semibold text-white shadow-lg shadow-[#8b1538]/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#a01b48] hover:shadow-xl"
           >
             Start Donating Now
           </Link>

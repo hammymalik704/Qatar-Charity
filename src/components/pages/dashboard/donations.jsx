@@ -113,35 +113,6 @@ export default function Donations() {
       <Reveal animation="up" delay={100} className="mt-6">
         <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
           <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
-            Donation Transactions
-          </h3>
-          <div className="mt-4 overflow-x-auto rounded-xl shadow-sm">
-            <table className="w-full min-w-[860px] table-fixed text-left">
-              <thead>
-                <tr className="bg-[#722f37] text-white">
-                  {heads.map((head) => (
-                    <th
-                      key={head.label}
-                      className={`${head.width} px-6 py-3 text-sm font-semibold`}
-                    >
-                      {head.label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((item, index) => (
-                  <Row key={`${filter}-${item.id}`} item={item} index={index} />
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </Reveal>
-
-      <Reveal animation="up" delay={200} className="mt-6">
-        <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
-          <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
             Filter Donations
           </h3>
           <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -169,6 +140,35 @@ export default function Donations() {
             >
               Clear filter
             </button>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal animation="up" delay={200} className="mt-6">
+        <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
+          <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
+            Donation Transactions
+          </h3>
+          <div className="mt-4 overflow-x-auto rounded-xl shadow-sm">
+            <table className="w-full min-w-[860px] table-fixed text-left">
+              <thead>
+                <tr className="bg-[#722f37] text-white">
+                  {heads.map((head) => (
+                    <th
+                      key={head.label}
+                      className={`${head.width} px-6 py-3 text-sm font-semibold`}
+                    >
+                      {head.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((item, index) => (
+                  <Row key={`${filter}-${item.id}`} item={item} index={index} />
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </Reveal>

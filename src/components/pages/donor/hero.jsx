@@ -9,7 +9,7 @@ const slides = [
     title: "Kindness Creates Change",
     text: "Every contribution supports education and healthcare, helping communities build a brighter future.",
     image: "/images/dhero1.avif",
-    primary: { label: "Donate Now", to: "/donate" },
+    primary: { label: "Donate Now", to: "/campaigns" },
     secondary: { label: "About Us", to: "/about" },
   },
   {
@@ -18,7 +18,7 @@ const slides = [
     title: "Transparency You Can Trust",
     text: "Follow your donation from the moment you give to the moment it reaches a family in need.",
     image: "/images/dhero2.avif",
-    primary: { label: "Donate Now", to: "/donate" },
+    primary: { label: "Donate Now", to: "/campaigns" },
     secondary: { label: "Campaigns", to: "/campaigns" },
   },
   {
@@ -27,7 +27,7 @@ const slides = [
     title: "Together We Build Hope",
     text: "Join thousands of donors across Qatar making a lasting impact on lives every single day.",
     image: "/images/dhero3.avif",
-    primary: { label: "Donate Now", to: "/donate" },
+    primary: { label: "Donate Now", to: "/campaigns" },
     secondary: { label: "Learn More", to: "/about" },
   },
 ];
@@ -116,14 +116,14 @@ export default function DonorHero() {
                 <div className="mt-10 flex flex-col items-center gap-6 sm:flex-row">
                   <Link
                     to={slide.primary.to}
-                    className="group inline-flex items-center gap-3 rounded-xl bg-linear-to-r from-[#b82e5d] to-[#8b1538] px-8 py-4 text-xl font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:from-[#c93668] hover:to-[#a01b48] hover:shadow-2xl"
+                    className="group inline-flex items-center gap-3 rounded-xl bg-linear-to-r from-[#b82e5d] to-[#8b1538] px-5 sm:px-8 py-3 sm:py-4 text-lg sm:text-xl font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:from-[#c93668] hover:to-[#a01b48] hover:shadow-2xl"
                   >
                     {slide.primary.label}
                     <LuArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                   <Link
                     to={slide.secondary.to}
-                    className="rounded-xl border-2 border-white/60 bg-white/5 px-8 py-4 text-xl font-semibold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#8b1538] hover:shadow-2xl"
+                    className="rounded-xl border-2 border-white/60 bg-white/5 px-5 sm:px-8 py-3 sm:py-4 text-lg sm:text-xl font-semibold text-white backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#8b1538] hover:shadow-2xl"
                   >
                     {slide.secondary.label}
                   </Link>

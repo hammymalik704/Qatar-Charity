@@ -95,7 +95,7 @@ function CampaignCard({ item }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-xl font-semibold text-[#1e293b]">{item.title}</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-[#1e293b]">{item.title}</h3>
         <p className="mt-2 text-sm leading-5 text-[#4b5563]">{item.text}</p>
 
         <div className="mt-4 flex items-center justify-between text-sm text-[#374151]">
@@ -113,7 +113,7 @@ function CampaignCard({ item }) {
         </div>
 
         <Link
-          to="/donate"
+          to="/campaigns"
           className="mt-5 block rounded-lg bg-[#a82c5b] py-1.5 text-center text-lg font-medium text-white transition duration-300 hover:bg-[#8b1538] hover:shadow-lg"
         >
           Donate Now

@@ -45,8 +45,8 @@ export default function Sandi() {
             </Reveal>
             <Reveal animation="up" delay={300}>
               <Link
-                to="/contact"
-                className="mt-9 inline-block rounded-full bg-[#8b1538] px-8 py-3 text-lg font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#a01b48] hover:shadow-xl"
+                to="/about#oversight"
+                className="mt-9 inline-block rounded-full bg-[#8b1538] px-5 sm:px-8 py-3 text-lg font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#a01b48] hover:shadow-xl"
               >
                 Learn More
               </Link>
@@ -83,7 +83,7 @@ export default function Sandi() {
                   <div className="absolute inset-0 bg-linear-to-b from-[#722f37]/65 via-[#722f37]/75 to-[#5a1f2d]/85 transition-opacity duration-500 group-hover:opacity-70" />
                   <div className="relative z-10 flex flex-col items-center">
                     <Icon className="mb-5 size-14 transition-transform duration-500 group-hover:scale-110" />
-                    <h3 className="mb-2 text-2xl font-bold">{card.title}</h3>
+                    <h3 className="mb-2 text-xl sm:text-2xl font-bold">{card.title}</h3>
                     <p className="text-sm leading-relaxed text-white/90">
                       {card.text}
                     </p>

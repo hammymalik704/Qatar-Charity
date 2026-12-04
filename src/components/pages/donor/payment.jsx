@@ -56,7 +56,7 @@ export default function Payment() {
               >
                 <div className="group flex h-full cursor-default flex-col items-center rounded-3xl bg-white p-6 text-center shadow-xl transition duration-300 ease-out hover:rotate-1 hover:scale-105 hover:shadow-2xl">
                   <Icon className="size-8 text-[#a82c5b] transition-transform duration-300 group-hover:scale-110" />
-                  <h3 className="mt-5 text-xl font-semibold text-[#111827]">
+                  <h3 className="mt-5 text-lg sm:text-xl font-semibold text-[#111827]">
                     {method.title}
                   </h3>
                   <p className="mt-2 text-[15px] leading-6 text-[#4b5563]">
@@ -64,7 +64,7 @@ export default function Payment() {
                   </p>
                   <div className="mt-auto pt-4">
                     <Link
-                      to="/donate"
+                      to="/campaigns"
                       className="inline-block rounded-lg bg-[#a82c5b] px-6 py-2 text-base font-medium text-white shadow-md transition duration-300 hover:bg-[#8b1538] hover:shadow-lg"
                     >
                       Donate

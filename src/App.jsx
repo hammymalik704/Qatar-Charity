@@ -10,6 +10,7 @@ import ContactPage from "./components/mainpages/contact";
 import LoginPage from "./components/mainpages/login";
 import SignupPage from "./components/mainpages/signup";
 import DashboardPage from "./components/mainpages/dashboard";
+import ComingSoonPage from "./components/mainpages/comingsoon";
 
 export default function App() {
   const { pathname } = useLocation();
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="*" element={<ComingSoonPage />} />
       </Routes>
       {!standalone && <Footer />}
     </>

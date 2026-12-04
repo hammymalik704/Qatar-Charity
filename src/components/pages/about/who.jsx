@@ -61,9 +61,9 @@ export default function Who() {
                     className="absolute inset-0 h-full w-full object-cover blur-[2px] transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-linear-to-b from-[#722f37]/85 via-[#722f37]/80 to-[#b82e5d]/50 transition-opacity duration-500 group-hover:opacity-90" />
-                  <div className="relative z-10 flex flex-col items-center px-8 pb-8 pt-10 text-center text-white">
-                    <Icon className="mb-6 text-6xl transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-110" />
-                    <h3 className="mb-4 text-2xl font-bold">{card.title}</h3>
+                  <div className="relative z-10 flex flex-col items-center px-5 sm:px-8 pb-8 pt-10 text-center text-white">
+                    <Icon className="mb-6 text-4xl sm:text-6xl transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-110" />
+                    <h3 className="mb-4 text-xl sm:text-2xl font-bold">{card.title}</h3>
                     <p className="text-base leading-relaxed text-white/90">
                       {card.text}
                     </p>
@@ -86,8 +86,8 @@ export default function Who() {
                 contribution reaches those in need with maximum impact.
               </p>
               <Link
-                to="/contact"
-                className="mt-8 inline-block rounded-full bg-[#8b1538] px-8 py-3 text-lg font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#a01b48] hover:shadow-xl"
+                to="/about#oversight"
+                className="mt-8 inline-block rounded-full bg-[#8b1538] px-5 sm:px-8 py-3 text-lg font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#a01b48] hover:shadow-xl"
               >
                 Learn More
               </Link>

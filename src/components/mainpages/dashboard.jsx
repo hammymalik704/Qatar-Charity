@@ -17,6 +17,12 @@ import Reveal from "../common/reveal";
 import Overview from "../pages/dashboard/overview";
 import Donations from "../pages/dashboard/donations";
 import Donors from "../pages/dashboard/donors";
+import Charities from "../pages/dashboard/charities";
+import Campaigns from "../pages/dashboard/campaigns";
+import Authority from "../pages/dashboard/authority";
+import Beneficiaries from "../pages/dashboard/beneficiaries";
+import Reports from "../pages/dashboard/reports";
+import Settings from "../pages/dashboard/settings";
 
 const nav = [
   { name: "Overview", icon: FiHome },
@@ -34,6 +40,12 @@ const views = {
   Overview,
   Donations,
   Donors,
+  Charities,
+  Campaigns,
+  Authority,
+  Beneficiaries,
+  Reports,
+  Settings,
 };
 
 export default function DashboardPage() {

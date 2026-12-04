@@ -74,14 +74,14 @@ export default function AboutHero() {
         <Reveal animation="zoom" delay={400}>
           <div className="mt-8 flex w-full flex-col items-center justify-center gap-6 sm:w-auto sm:flex-row">
             <Link
-              to="/donate"
-              className="w-full rounded-xl bg-linear-to-r from-[#b82e5d] to-[#8b1538] px-8 py-3 text-lg font-medium text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:from-[#c93668] hover:to-[#a01b48] hover:shadow-2xl sm:w-auto"
+              to="/campaigns"
+              className="w-full rounded-xl bg-linear-to-r from-[#b82e5d] to-[#8b1538] px-5 sm:px-8 py-3 text-lg font-medium text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:from-[#c93668] hover:to-[#a01b48] hover:shadow-2xl sm:w-auto"
             >
               Donate Now
             </Link>
             <Link
               to="/campaigns"
-              className="w-full rounded-xl border-2 border-white/90 px-8 py-3 text-lg font-medium text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#8b1538] hover:shadow-2xl sm:w-auto"
+              className="w-full rounded-xl border-2 border-white/90 px-5 sm:px-8 py-3 text-lg font-medium text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#8b1538] hover:shadow-2xl sm:w-auto"
             >
               View Campaigns
             </Link>

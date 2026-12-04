@@ -41,13 +41,13 @@ export default function ContactHero() {
           <div className="mt-12 flex w-full flex-col items-center justify-center gap-6 sm:w-auto sm:flex-row">
             <Link
               to="/campaigns"
-              className="w-full rounded-xl bg-linear-to-r from-[#5a3a2e] to-[#a01b48] px-10 py-3.5 text-lg font-medium text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:from-[#4e3427] hover:to-[#b82e5d] hover:shadow-2xl sm:w-auto"
+              className="w-full rounded-xl bg-linear-to-r from-[#5a3a2e] to-[#a01b48] px-6 sm:px-10 py-3.5 text-lg font-medium text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:from-[#4e3427] hover:to-[#b82e5d] hover:shadow-2xl sm:w-auto"
             >
               View Campaigns
             </Link>
             <Link
-              to="/donate"
-              className="w-full rounded-xl border-2 border-white px-10 py-3.5 text-lg font-medium text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#8b1538] hover:shadow-2xl sm:w-auto"
+              to="/campaigns"
+              className="w-full rounded-xl border-2 border-white px-6 sm:px-10 py-3.5 text-lg font-medium text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#8b1538] hover:shadow-2xl sm:w-auto"
             >
               Get Started
             </Link>

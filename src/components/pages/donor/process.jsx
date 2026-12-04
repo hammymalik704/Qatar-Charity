@@ -72,7 +72,7 @@ export default function DonationProcess() {
                   <div className="mt-6 flex size-8 items-center justify-center rounded-full bg-[#fce4ee] text-sm font-bold text-[#b03360]">
                     {index + 1}
                   </div>
-                  <h3 className="mt-4 text-xl font-bold text-[#111827]">
+                  <h3 className="mt-4 text-lg sm:text-xl font-bold text-[#111827]">
                     {step.title}
                   </h3>
                   <p className="mt-4 text-base leading-relaxed text-[#4b5563]">

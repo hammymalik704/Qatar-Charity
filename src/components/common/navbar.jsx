@@ -36,7 +36,7 @@ const Navbar = () => {
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#b3204f] to-[#8e1540] text-white shadow-lg">
             <FiUsers size={22} />
           </span>
-          <span className="text-xl font-bold text-white">Qatar Charity</span>
+          <span className="text-lg sm:text-xl font-bold text-white">Qatar Charity</span>
         </Link>
 
         <nav className="hidden items-center gap-12 lg:flex">
@@ -56,7 +56,7 @@ const Navbar = () => {
             Log in
           </Link>
           <Link
-            to="/donate"
+            to="/campaigns"
             className="rounded-lg bg-gradient-to-r from-[#a01b48] to-[#c0295a] px-4 py-2 text-[15px] font-medium text-white shadow-lg transition hover:brightness-110"
           >
             Donate Now
@@ -100,7 +100,7 @@ const Navbar = () => {
             Log in
           </Link>
           <div className="mt-3 flex flex-wrap gap-3">
-            <Link to="/donate" onClick={() => setOpen(false)} className="flex-1 rounded-lg bg-gradient-to-r from-[#a01b48] to-[#c0295a] px-5 py-3 text-center font-medium text-white">
+            <Link to="/campaigns" onClick={() => setOpen(false)} className="flex-1 rounded-lg bg-gradient-to-r from-[#a01b48] to-[#c0295a] px-5 py-3 text-center font-medium text-white">
               Donate Now
             </Link>
             <Link to="/dashboard" onClick={() => setOpen(false)} className="flex-1 rounded-lg bg-gradient-to-r from-[#3fb950] to-[#7ed957] px-5 py-3 text-center font-medium text-white">

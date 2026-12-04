@@ -109,7 +109,7 @@ const Trusted = () => {
               <div className="mt-6 grid grid-cols-2 gap-y-3.5">
                 {stats.map((item) => (
                   <div key={item.label} className="text-center transition-transform duration-300 hover:scale-105">
-                    <p className="text-4xl font-bold leading-none text-[#8b1538]">
+                    <p className="text-3xl sm:text-4xl font-bold leading-none text-[#8b1538]">
                       <CountUp end={item.end} decimals={item.decimals} suffix={item.suffix} />
                     </p>
                     <p className="mt-1 text-sm text-[#4e3427]">{item.label}</p>

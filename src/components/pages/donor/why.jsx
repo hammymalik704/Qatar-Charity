@@ -71,7 +71,7 @@ export default function WhyChooseUs() {
                   <div className="flex size-18 items-center justify-center rounded-2xl bg-[#fce4ee] text-[#b03360] transition duration-500 group-hover:scale-110 group-hover:bg-[#b03360] group-hover:text-white">
                     <Icon className="size-10" />
                   </div>
-                  <h3 className="mt-6 text-xl font-bold text-[#111827]">
+                  <h3 className="mt-6 text-lg sm:text-xl font-bold text-[#111827]">
                     {item.title}
                   </h3>
                   <p className="mt-4 text-base leading-relaxed text-[#4b5563]">
@@ -91,7 +91,7 @@ export default function WhyChooseUs() {
                   <LuHeart className="size-8" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold leading-tight text-[#111827]">
+                  <h3 className="text-xl sm:text-2xl font-bold leading-tight text-[#111827]">
                     Ready to Make a Difference?
                   </h3>
                   <p className="mt-0.5 text-base text-[#4b5563]">
@@ -100,7 +100,7 @@ export default function WhyChooseUs() {
                 </div>
               </div>
               <Link
-                to="/donate"
+                to="/campaigns"
                 className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#b03360] px-6 py-3 text-lg font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#8b1538] hover:shadow-xl"
               >
                 Donate Now

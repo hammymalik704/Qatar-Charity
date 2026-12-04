@@ -183,7 +183,7 @@ const Features = () => {
         </div>
 
         <Reveal animation="up" className="mt-20">
-          <h2 className="text-center text-3xl font-bold text-[#1e293b]">Platform Features</h2>
+          <h2 className="text-center text-2xl sm:text-3xl font-bold text-[#1e293b]">Platform Features</h2>
         </Reveal>
         <Reveal animation="up" delay={100}>
           <p className="mt-3 text-center text-base text-[#4b5563] sm:text-[17px]">
@@ -221,7 +221,7 @@ const Features = () => {
                   size={34}
                   className="text-[#8b1538] transition-transform duration-300 group-hover:scale-110"
                 />
-                <h3 className="mt-5 text-xl font-medium text-[#1e293b]">{item.title}</h3>
+                <h3 className="mt-5 text-lg sm:text-xl font-medium text-[#1e293b]">{item.title}</h3>
                 <p className="mt-3 text-[15px] leading-[23px] text-[#4b5563]">{item.text}</p>
               </div>
             ))}
@@ -229,7 +229,7 @@ const Features = () => {
         </Reveal>
 
         <Reveal animation="up" className="mt-20">
-          <h2 className="text-center text-3xl font-bold text-[#1e293b]">What Our Users Say</h2>
+          <h2 className="text-center text-2xl sm:text-3xl font-bold text-[#1e293b]">What Our Users Say</h2>
         </Reveal>
         <Reveal animation="up" delay={100}>
           <p className="mt-3 text-center text-base text-[#4b5563] sm:text-[17px]">
@@ -255,17 +255,17 @@ const Features = () => {
         </div>
 
         <Reveal animation="up" className="mt-16 flex flex-col items-center text-center">
-          <h3 className="text-2xl font-bold text-[#1e293b]">Join Qatar's Trusted Charity Platform</h3>
+          <h3 className="text-xl sm:text-2xl font-bold text-[#1e293b]">Join Qatar's Trusted Charity Platform</h3>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
             <Link
-              to="/register"
-              className="rounded-xl bg-[#8b1538] px-8 py-3 text-[17px] font-medium text-white shadow-lg shadow-[#8b1538]/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#a01b48] hover:shadow-xl"
+              to="/signup"
+              className="rounded-xl bg-[#8b1538] px-5 sm:px-8 py-3 text-[17px] font-medium text-white shadow-lg shadow-[#8b1538]/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#a01b48] hover:shadow-xl"
             >
               Register Your Charity
             </Link>
             <Link
-              to="/donate"
-              className="rounded-xl border border-[#8b1538] bg-white px-8 py-3 text-[17px] font-medium text-[#8b1538] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8b1538] hover:text-white hover:shadow-xl"
+              to="/campaigns"
+              className="rounded-xl border border-[#8b1538] bg-white px-5 sm:px-8 py-3 text-[17px] font-medium text-[#8b1538] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8b1538] hover:text-white hover:shadow-xl"
             >
               Make a Donation
             </Link>

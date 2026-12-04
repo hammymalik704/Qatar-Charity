@@ -59,14 +59,14 @@ const support = [
     icon: FaQuestionCircle,
     title: "Need Help? Visit FAQs",
     text: "Find answers to common questions",
-    to: "/",
+    to: "/#faq",
   },
 ];
 
 const initial = { name: "", email: "", topic: "", subject: "", message: "" };
 
 const field =
-  "h-[54px] w-full rounded-xl border border-gray-200 bg-white text-lg text-[#111827] outline-none transition duration-300 placeholder:text-[#6b7280] hover:border-[#d4a1b3] focus:border-[#8b1538] focus:ring-4 focus:ring-[#8b1538]/10";
+  "h-12 sm:h-[54px] w-full rounded-xl border border-gray-200 bg-white text-lg text-[#111827] outline-none transition duration-300 placeholder:text-[#6b7280] hover:border-[#d4a1b3] focus:border-[#8b1538] focus:ring-4 focus:ring-[#8b1538]/10";
 
 export default function GetInTouch() {
   const [form, setForm] = useState(initial);
@@ -106,9 +106,9 @@ export default function GetInTouch() {
               onSubmit={submit}
               className="overflow-hidden rounded-3xl bg-white shadow-2xl transition duration-500 hover:shadow-[0_30px_60px_-15px_rgba(139,21,56,0.3)]"
             >
-              <div className="bg-linear-to-r from-[#8b1538] to-[#6b0f2b] px-8 py-6 text-white">
-                <div className="flex items-center gap-2 text-2xl font-bold leading-8">
-                  <FaPaperPlane className="text-2xl" />
+              <div className="bg-linear-to-r from-[#8b1538] to-[#6b0f2b] px-5 sm:px-8 py-6 text-white">
+                <div className="flex items-center gap-2 text-xl sm:text-2xl font-bold leading-8">
+                  <FaPaperPlane className="text-xl sm:text-2xl" />
                   <span>Send us a Message</span>
                 </div>
                 <p className="mt-1 text-base leading-6 text-white/90">
@@ -161,7 +161,7 @@ export default function GetInTouch() {
                 </select>
 
                 <div className="relative">
-                  <FaHeading className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xl text-[#94a3b8]" />
+                  <FaHeading className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-lg sm:text-xl text-[#94a3b8]" />
                   <input
                     type="text"
                     name="subject"
@@ -185,7 +185,7 @@ export default function GetInTouch() {
                 <div className="mt-2">
                   <button
                     type="submit"
-                    className="flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#8b1538] text-lg font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#a01b48] hover:shadow-xl active:translate-y-0"
+                    className="flex h-12 sm:h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#8b1538] text-lg font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#a01b48] hover:shadow-xl active:translate-y-0"
                   >
                     <FaPaperPlane className="text-base" />
                     Send Message
@@ -206,8 +206,8 @@ export default function GetInTouch() {
             <Reveal animation="right">
               <div className="rounded-3xl border border-gray-100 bg-white p-8 shadow-xl transition duration-500 hover:-translate-y-1 hover:shadow-2xl">
                 <div className="flex items-center gap-3 border-b border-gray-200 pb-3">
-                  <FaMapMarkerAlt className="text-2xl text-[#8b1538]" />
-                  <h3 className="text-2xl font-bold leading-8 text-[#111827]">
+                  <FaMapMarkerAlt className="text-xl sm:text-2xl text-[#8b1538]" />
+                  <h3 className="text-xl sm:text-2xl font-bold leading-8 text-[#111827]">
                     Contact Information
                   </h3>
                 </div>
@@ -241,8 +241,8 @@ export default function GetInTouch() {
             <Reveal animation="right" delay={150}>
               <div className="rounded-3xl border border-gray-100 bg-white p-8 pb-9 shadow-xl transition duration-500 hover:-translate-y-1 hover:shadow-2xl">
                 <div className="flex items-center gap-3 border-b border-gray-200 pb-3">
-                  <FaQuestionCircle className="text-2xl text-[#8b1538]" />
-                  <h3 className="text-2xl font-bold leading-8 text-[#111827]">
+                  <FaQuestionCircle className="text-xl sm:text-2xl text-[#8b1538]" />
+                  <h3 className="text-xl sm:text-2xl font-bold leading-8 text-[#111827]">
                     Quick Support
                   </h3>
                 </div>

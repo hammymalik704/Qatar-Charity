@@ -30,14 +30,14 @@ export default function AboutCta() {
         <Reveal animation="zoom" delay={300}>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row">
             <Link
-              to="/donate"
-              className="rounded-lg bg-white px-8 py-3 text-lg font-medium text-[#8b1538] shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#f3efec] hover:shadow-2xl"
+              to="/campaigns"
+              className="rounded-lg bg-white px-5 sm:px-8 py-3 text-lg font-medium text-[#8b1538] shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#f3efec] hover:shadow-2xl"
             >
               Donate Now
             </Link>
             <Link
               to="/contact"
-              className="rounded-lg border border-white px-8 py-3 text-lg font-medium text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#8b1538] hover:shadow-2xl"
+              className="rounded-lg border border-white px-5 sm:px-8 py-3 text-lg font-medium text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-[#8b1538] hover:shadow-2xl"
             >
               Register as Charity
             </Link>

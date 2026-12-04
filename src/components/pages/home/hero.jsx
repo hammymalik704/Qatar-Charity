@@ -11,7 +11,7 @@ const slides = [
     title: "Transparent Charitable Giving",
     text: "Qatar's first transparent donation platform with blockchain tracking from donor to beneficiary.",
     button: "Donate Now",
-    link: "/donate",
+    link: "/campaigns",
   },
   {
     title: "Confidence in every contribution",
@@ -89,14 +89,14 @@ const Hero = () => {
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link
                   to={slide.link}
-                  className="rounded-lg bg-white px-8 py-4 text-base font-semibold text-[#8e1540] shadow-lg transition hover:bg-white/90"
+                  className="rounded-lg bg-white px-5 sm:px-8 py-3 sm:py-4 text-base font-semibold text-[#8e1540] shadow-lg transition hover:bg-white/90"
                 >
                   {slide.button}
                 </Link>
                 <button
                   type="button"
                   onClick={() => setModalOpen(true)}
-                  className="rounded-lg border-2 border-white px-8 py-4 text-base font-semibold text-white transition hover:bg-white/10"
+                  className="rounded-lg border-2 border-white px-5 sm:px-8 py-3 sm:py-4 text-base font-semibold text-white transition hover:bg-white/10"
                 >
                   Consultation
                 </button>

@@ -16,7 +16,7 @@ const groups = [
       "Download receipts and manage your donation history",
     ],
     button: "Start Donating",
-    link: "/donate",
+    link: "/campaigns",
     animation: "right",
     delay: 0,
   },
@@ -31,7 +31,7 @@ const groups = [
       "Coordinate with Sandi to prevent duplicate aid",
     ],
     button: "Register Your Charity",
-    link: "/register",
+    link: "/signup",
     animation: "up",
     delay: 150,
   },
@@ -96,8 +96,8 @@ const Efficiency = () => {
       ref={ref}
       className="w-full max-w-[280px] rounded-3xl border border-white/20 bg-white/10 p-8 text-center text-white backdrop-blur transition-transform duration-300 hover:scale-105"
     >
-      <p className="text-5xl font-bold leading-none">{value}%</p>
-      <p className="mt-3 text-[19px] font-semibold">Coordination Efficiency</p>
+      <p className="text-3xl sm:text-5xl font-bold leading-none">{value}%</p>
+      <p className="mt-3 text-[17px] sm:text-[19px] font-semibold">Coordination Efficiency</p>
       <p className="mt-2 text-[15px] text-white/80">No duplicate assistance</p>
       <div className="mt-6 h-2 w-full overflow-hidden rounded-full bg-white/20">
         <div className="h-full rounded-full bg-white" style={{ width: `${value}%` }} />

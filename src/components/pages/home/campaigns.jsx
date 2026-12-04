@@ -7,7 +7,6 @@ import Reveal from "../../common/reveal";
 
 const campaigns = [
   {
-    // add the first campaign image in public/images and put its path here
     image: "/images/camp1.jpg",
     category: "Health",
     badge: "bg-[#ffe3e6] text-[#b4232f]",
@@ -19,7 +18,6 @@ const campaigns = [
     goal: "QAR 750,000",
   },
   {
-    // add the second campaign image in public/images and put its path here
     image: "/images/camp2.avif",
     category: "Education",
     badge: "bg-[#e3ebff] text-[#2748b8]",
@@ -31,7 +29,6 @@ const campaigns = [
     goal: "QAR 500,000",
   },
   {
-    // add the third campaign image in public/images and put its path here
     image: "/images/camp3.jpg",
     category: "Relief",
     badge: "bg-[#fff1bf] text-[#8a5a00]",
@@ -151,14 +148,14 @@ const Campaigns = () => {
 
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-[15px] font-medium text-[#4e3427]">{item.org}</p>
-                  <h3 className="text-xl font-medium text-[#4e3427]">{item.title}</h3>
+                  <h3 className="text-lg sm:text-xl font-medium text-[#4e3427]">{item.title}</h3>
                   <p className="mt-2.5 text-[17px] leading-normal text-[#7a6558]">{item.text}</p>
 
                   <div className="mt-auto pt-4">
                     <Progress percent={item.percent} raised={item.raised} goal={item.goal} />
 
                     <Link
-                      to="/donate"
+                      to="/campaigns"
                       className="mt-[18px] block rounded-xl bg-[#8b1538] py-2.5 text-center text-[17px] font-semibold text-white transition-all duration-300 hover:bg-[#a01b48] hover:shadow-lg"
                     >
                       Donate Now
@@ -180,7 +177,7 @@ const Campaigns = () => {
         <Reveal animation="up" className="mt-12 flex flex-col items-center text-center">
           <Link
             to="/campaigns"
-            className="rounded-xl border-2 border-[#8b1538] bg-white px-10 py-2.5 text-[17px] font-semibold text-[#8b1538] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8b1538] hover:text-white hover:shadow-xl"
+            className="rounded-xl border-2 border-[#8b1538] bg-white px-6 sm:px-10 py-2.5 text-[17px] font-semibold text-[#8b1538] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8b1538] hover:text-white hover:shadow-xl"
           >
             View All Campaigns
           </Link>
