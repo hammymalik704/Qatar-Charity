@@ -12,10 +12,10 @@ const quickLinks = [
 ];
 
 const resources = [
-  { name: "FAQ", path: "/#faq" },
+  { name: "FAQ", path: "/faq" },
   { name: "Blog & News", path: "/blog" },
   { name: "Documentation", path: "/docs" },
-  { name: "Support Center", path: "/contact" },
+  { name: "Support Center", path: "/support" },
   { name: "Community", path: "/community" },
 ];
 
@@ -48,7 +48,7 @@ const Footer = () => {
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#8b1538] to-[#b82e5d] text-white shadow-lg transition-transform duration-300 group-hover:scale-110">
                 <LuUsersRound size={26} />
               </span>
-              <span className="text-xl sm:text-2xl font-bold">Qatar Charity</span>
+              <span className="text-2xl font-bold">Qatar Charity</span>
             </Link>
             <p className="mt-6 max-w-[290px] text-base leading-relaxed text-[#cbd5e1]">
               Connecting generosity with need through transparency and technology. Making charitable giving more impactful in Qatar and beyond.
@@ -108,14 +108,14 @@ const Footer = () => {
         <div className="mx-auto max-w-7xl px-6 pb-8 pt-12">
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-0">
             <Reveal animation="right">
-              <h3 className="text-lg sm:text-xl font-semibold">Stay Updated with Our Initiatives</h3>
+              <h3 className="text-xl font-semibold">Stay Updated with Our Initiatives</h3>
               <p className="mt-4 max-w-md text-base leading-6 text-[#9ca3af]">
                 Subscribe to our newsletter to receive updates on our campaigns, impact stories, and ways to help.
               </p>
             </Reveal>
 
             <Reveal animation="left" delay={150}>
-              <form onSubmit={submit} className="flex flex-col gap-4 sm:flex-row">
+              <form onSubmit={submit} className="flex w-full flex-col gap-4 py-1 sm:flex-row sm:py-0">
                 <input
                   type="email"
                   required
@@ -125,11 +125,11 @@ const Footer = () => {
                     setSent(false);
                   }}
                   placeholder="Your email address"
-                  className="h-12 sm:h-[50px] w-full flex-1 rounded-xl border border-white/10 bg-[#384357] px-5 text-[17px] text-white transition-all duration-300 placeholder:text-[#9ca3af] focus:border-[#b82e5d] focus:outline-none focus:ring-2 focus:ring-[#b82e5d]/30"
+                  className="h-[54px] w-full shrink-0 rounded-xl border border-white/10 bg-[#384357] px-6 py-3 text-[17px] text-white transition-all duration-300 placeholder:text-[#9ca3af] focus:border-[#b82e5d] focus:outline-none focus:ring-2 focus:ring-[#b82e5d]/30 sm:h-[50px] sm:flex-1 sm:px-5 sm:py-0"
                 />
                 <button
                   type="submit"
-                  className="h-12 sm:h-[50px] shrink-0 rounded-xl bg-gradient-to-r from-[#8b1538] to-[#b82e5d] px-6 text-[17px] font-semibold text-white shadow-lg shadow-[#8b1538]/30 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
+                  className="h-[54px] w-full shrink-0 rounded-xl bg-gradient-to-r from-[#8b1538] to-[#b82e5d] px-6 text-[17px] font-semibold text-white shadow-lg shadow-[#8b1538]/30 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 sm:h-[50px] sm:w-auto"
                 >
                   Subscribe
                 </button>

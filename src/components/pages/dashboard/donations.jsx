@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Reveal from "../../common/reveal";
 import CountUp from "../../common/countup";
+import { TableToolbar } from "../../common/dashboardui";
 
 const donations = [
   {
@@ -69,11 +70,13 @@ const heads = [
   { label: "Status", width: "w-[11.8%]" },
 ];
 
+const methods = [...new Set(donations.map((item) => item.method))];
+
 function Row({ item, index }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShown(true), 60 + index * 90);
+    const timer = setTimeout(() => setShown(true), 60 + Math.min(index, 8) * 90);
     return () => clearTimeout(timer);
   }, [index]);
 
@@ -98,9 +101,42 @@ function Row({ item, index }) {
 
 export default function Donations() {
   const [filter, setFilter] = useState(null);
-  const rows = filter
-    ? donations.filter((item) => item.status === filter)
-    : donations;
+  const [method, setMethod] = useState("");
+  const [query, setQuery] = useState("");
+
+  const q = query.trim().toLowerCase();
+
+  const rows = donations.filter((item) => {
+    if (filter && item.status !== filter) return false;
+    if (method && item.method !== method) return false;
+    if (!q) return true;
+    return [item.id, item.donor, item.campaign, item.amount, item.method, item.date, item.status].some((value) =>
+      String(value).toLowerCase().includes(q)
+    );
+  });
+
+  const clearAll = () => {
+    setQuery("");
+    setFilter(null);
+    setMethod("");
+  };
+
+  const toolbarFilters = [
+    {
+      key: "status",
+      label: "Status",
+      value: filter || "",
+      options: filters.map((item) => item.status),
+      onChange: (value) => setFilter(value || null),
+    },
+    {
+      key: "method",
+      label: "Payment Method",
+      value: method,
+      options: methods,
+      onChange: setMethod,
+    },
+  ];
 
   return (
     <>
@@ -111,6 +147,62 @@ export default function Donations() {
       </Reveal>
 
       <Reveal animation="up" delay={100} className="mt-6">
+        <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
+          <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
+            Donation Transactions
+          </h3>
+
+          <div className="mt-4">
+            <TableToolbar
+              query={query}
+              onQuery={setQuery}
+              filters={toolbarFilters}
+              shown={rows.length}
+              total={donations.length}
+              onClear={clearAll}
+              placeholder="Search donor, campaign, ID..."
+            />
+          </div>
+
+          <div className="max-h-[560px] overflow-auto rounded-xl shadow-sm">
+            <table className="w-full min-w-[860px] table-fixed text-left">
+              <thead>
+                <tr>
+                  {heads.map((head) => (
+                    <th
+                      key={head.label}
+                      className={`${head.width} sticky top-0 z-10 bg-[#722f37] px-6 py-3 text-sm font-semibold text-white`}
+                    >
+                      {head.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.length === 0 && (
+                  <tr>
+                    <td
+                      colSpan={heads.length}
+                      className="px-6 py-6 text-center text-sm text-[#4b5563]"
+                    >
+                      No matching donations found.
+                    </td>
+                  </tr>
+                )}
+                {rows.map((item, index) => (
+                  <Row
+                    key={`${filter}-${method}-${item.id}`}
+                    item={item}
+                    index={index}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal animation="up" delay={200} className="mt-6">
         <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
           <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
             Filter Donations
@@ -140,35 +232,6 @@ export default function Donations() {
             >
               Clear filter
             </button>
-          </div>
-        </div>
-      </Reveal>
-
-      <Reveal animation="up" delay={200} className="mt-6">
-        <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
-          <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
-            Donation Transactions
-          </h3>
-          <div className="mt-4 overflow-x-auto rounded-xl shadow-sm">
-            <table className="w-full min-w-[860px] table-fixed text-left">
-              <thead>
-                <tr className="bg-[#722f37] text-white">
-                  {heads.map((head) => (
-                    <th
-                      key={head.label}
-                      className={`${head.width} px-6 py-3 text-sm font-semibold`}
-                    >
-                      {head.label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((item, index) => (
-                  <Row key={`${filter}-${item.id}`} item={item} index={index} />
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </Reveal>

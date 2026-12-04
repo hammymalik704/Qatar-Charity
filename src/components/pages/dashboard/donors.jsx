@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Reveal from "../../common/reveal";
 import CountUp from "../../common/countup";
+import { TableToolbar } from "../../common/dashboardui";
 
 const monthNames = [
   "Jan",
@@ -62,6 +63,9 @@ const heads = [
   { label: "Engagement Level", width: "w-[19.4%]" },
 ];
 
+const types = ["Individual", "Corporate"];
+const levels = ["Very High", "High", "Medium", "Low"];
+
 const today = () => {
   const d = new Date();
   return `${String(d.getDate()).padStart(2, "0")}-${
@@ -83,7 +87,7 @@ function Row({ item, index }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShown(true), 60 + index * 90);
+    const timer = setTimeout(() => setShown(true), 60 + Math.min(index, 8) * 90);
     return () => clearTimeout(timer);
   }, [index]);
 
@@ -232,9 +236,34 @@ export default function Donors() {
   const [list, setList] = useState(initial);
   const [open, setOpen] = useState(false);
   const [exported, setExported] = useState(false);
+  const [query, setQuery] = useState("");
+  const [type, setType] = useState("");
+  const [level, setLevel] = useState("");
   const timer = useRef(null);
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  const q = query.trim().toLowerCase();
+
+  const rows = list.filter((item) => {
+    if (type && item.type !== type) return false;
+    if (level && item.level !== level) return false;
+    if (!q) return true;
+    return [item.id, item.name, item.type, item.total, item.last, item.level].some((value) =>
+      String(value).toLowerCase().includes(q)
+    );
+  });
+
+  const clearAll = () => {
+    setQuery("");
+    setType("");
+    setLevel("");
+  };
+
+  const toolbarFilters = [
+    { key: "type", label: "Type", value: type, options: types, onChange: setType },
+    { key: "level", label: "Engagement", value: level, options: levels, onChange: setLevel },
+  ];
 
   const add = (data) => {
     setList((current) => [
@@ -290,6 +319,58 @@ export default function Donors() {
       <Reveal animation="up" delay={100} className="mt-6">
         <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
           <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
+            Registered Donors
+          </h3>
+
+          <div className="mt-4">
+            <TableToolbar
+              query={query}
+              onQuery={setQuery}
+              filters={toolbarFilters}
+              shown={rows.length}
+              total={list.length}
+              onClear={clearAll}
+              placeholder="Search donor name, ID..."
+            />
+          </div>
+
+          <div className="max-h-[560px] overflow-auto rounded-xl shadow-sm">
+            <table className="w-full min-w-[820px] table-fixed text-left">
+              <thead>
+                <tr>
+                  {heads.map((head) => (
+                    <th
+                      key={head.label}
+                      className={`${head.width} sticky top-0 z-10 bg-[#722f37] px-6 py-3 text-sm font-semibold text-white`}
+                    >
+                      {head.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.length === 0 && (
+                  <tr>
+                    <td
+                      colSpan={heads.length}
+                      className="px-6 py-6 text-center text-sm text-[#4b5563]"
+                    >
+                      No matching donors found.
+                    </td>
+                  </tr>
+                )}
+                {rows.map((item, index) => (
+                  <Row key={item.id} item={item} index={index} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </Reveal>
+
+      <Reveal animation="up" delay={200} className="mt-6">
+        <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
+          <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
             Donor Management
           </h3>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -307,35 +388,6 @@ export default function Donors() {
             >
               {exported ? "Report Downloaded" : "Export Donor Report"}
             </button>
-          </div>
-        </div>
-      </Reveal>
-
-      <Reveal animation="up" delay={200} className="mt-6">
-        <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
-          <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
-            Registered Donors
-          </h3>
-          <div className="mt-4 overflow-x-auto rounded-xl shadow-sm">
-            <table className="w-full min-w-[820px] table-fixed text-left">
-              <thead>
-                <tr className="bg-[#722f37] text-white">
-                  {heads.map((head) => (
-                    <th
-                      key={head.label}
-                      className={`${head.width} px-6 py-3 text-sm font-semibold`}
-                    >
-                      {head.label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {list.map((item, index) => (
-                  <Row key={item.id} item={item} index={index} />
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </Reveal>

@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { FiChevronDown, FiX } from "react-icons/fi";
+import { useState } from "react";
+import { FiChevronDown, FiSearch, FiX } from "react-icons/fi";
 import CountUp, { useInView } from "./countup";
 import Reveal from "./reveal";
 
@@ -11,6 +10,8 @@ export const labelClass = "mb-1 block text-[15px] font-medium text-[#1e293b]";
 
 export const btnClass =
   "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-base transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 disabled:pointer-events-none disabled:opacity-60";
+
+const filterable = ["status", "category", "type", "campaign"];
 
 export function PageTitle({ children }) {
   return (
@@ -44,58 +45,6 @@ export function StatCard({ label, end = 0, decimals = 0, prefix = "", suffix = "
   );
 }
 
-export function DataTable({ columns, rows, rowKey = "id", selected, onRowClick, minWidth = 640 }) {
-  const [ref, seen] = useInView(0.15);
-  return (
-    <div ref={ref} className="overflow-x-auto rounded-3xl shadow-md">
-      <table className="w-full border-collapse text-left text-sm" style={{ minWidth }}>
-        <thead>
-          <tr className="bg-[#722f37] text-white">
-            {columns.map((c) => (
-              <th key={c.key} className="whitespace-nowrap px-6 py-3 font-semibold">
-                {c.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.length === 0 && (
-            <tr>
-              <td colSpan={columns.length} className="px-6 py-6 text-center text-[#4b5563]">
-                No records yet.
-              </td>
-            </tr>
-          )}
-          {rows.map((r, i) => {
-            const active = selected?.has(r[rowKey]);
-            const bg = active ? "bg-[#f6dbe3]" : i % 2 === 0 ? "bg-[#f3efec]" : "bg-white";
-            return (
-              <tr
-                key={r[rowKey]}
-                aria-selected={onRowClick ? !!active : undefined}
-                onClick={onRowClick ? () => onRowClick(r) : undefined}
-                className={`border-b border-[#1f2937] text-[#4e3427] hover:bg-[#ebe0da] starting:translate-y-3 starting:opacity-0 ${bg} ${onRowClick ? "cursor-pointer select-none" : ""} ${seen ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
-                style={{
-                  transition: `opacity 500ms ease ${i * 80}ms, translate 500ms ease ${i * 80}ms, background-color 200ms ease`,
-                }}
-              >
-                {columns.map((c, ci) => (
-                  <td
-                    key={c.key}
-                    className={`whitespace-nowrap px-6 py-3 ${ci === 0 && active ? "shadow-[inset_4px_0_0_#722f37]" : ""}`}
-                  >
-                    {c.money ? <CountUp end={r[c.key]} prefix="$" /> : c.render ? c.render(r) : r[c.key]}
-                  </td>
-                ))}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 export function SelectBox({ id, value, onChange, options }) {
   return (
     <div className="relative">
@@ -116,6 +65,170 @@ export function SelectBox({ id, value, onChange, options }) {
   );
 }
 
+export function TableToolbar({ query, onQuery, filters = [], shown, total, onClear, placeholder = "Search..." }) {
+  const active = query !== "" || filters.some((f) => f.value);
+
+  return (
+    <Reveal animation="down" className="mb-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center">
+        <div className="relative lg:w-72">
+          <FiSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#6b7280]" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => onQuery(e.target.value)}
+            placeholder={placeholder}
+            aria-label="Search table"
+            className={`${inputClass} pl-9 pr-9`}
+          />
+          <button
+            type="button"
+            onClick={() => onQuery("")}
+            aria-label="Clear search"
+            className={`absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-[#4b5563] transition duration-300 hover:rotate-90 hover:bg-[#f3efec] hover:text-[#722f37] ${
+              query ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            <FiX className="size-4" />
+          </button>
+        </div>
+
+        {filters.map((f) => {
+          const all = `${f.label}: All`;
+          return (
+            <div key={f.key} className="lg:w-52">
+              <SelectBox
+                id={`filter-${f.key}`}
+                value={f.value || all}
+                onChange={(v) => f.onChange(v === all ? "" : v)}
+                options={[all, ...f.options]}
+              />
+            </div>
+          );
+        })}
+
+        <div className="flex items-center justify-between gap-3 sm:col-span-2 lg:ml-auto lg:justify-end">
+          <p className="text-sm text-[#4b5563]">
+            Showing {shown} of {total}
+          </p>
+          <button
+            type="button"
+            onClick={onClear}
+            className={`cursor-pointer text-sm font-medium text-[#722f37] underline transition-all duration-300 hover:text-[#8b1538] ${
+              active ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            Clear all
+          </button>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+export function DataTable({
+  columns,
+  rows,
+  rowKey = "id",
+  selected,
+  onRowClick,
+  minWidth = 640,
+  searchable = true,
+  filterKeys,
+}) {
+  const [ref, seen] = useInView(0.15);
+  const [query, setQuery] = useState("");
+  const [picked, setPicked] = useState({});
+
+  const keys = filterKeys ?? filterable.filter((k) => columns.some((c) => c.key === k));
+  const q = query.trim().toLowerCase();
+
+  const shown = rows.filter((r) => {
+    if (keys.some((k) => picked[k] && String(r[k]) !== picked[k])) return false;
+    if (!q) return true;
+    return columns.some((c) => String(r[c.key] ?? "").toLowerCase().includes(q));
+  });
+
+  const filters = keys.map((k) => ({
+    key: k,
+    label: columns.find((c) => c.key === k)?.label ?? k,
+    value: picked[k] ?? "",
+    options: [...new Set([...rows.map((r) => String(r[k])), picked[k]].filter(Boolean))],
+    onChange: (v) => setPicked((p) => ({ ...p, [k]: v })),
+  }));
+
+  const clear = () => {
+    setQuery("");
+    setPicked({});
+  };
+
+  return (
+    <div>
+      {searchable && rows.length > 0 && (
+        <TableToolbar
+          query={query}
+          onQuery={setQuery}
+          filters={filters}
+          shown={shown.length}
+          total={rows.length}
+          onClear={clear}
+        />
+      )}
+
+      <div ref={ref} className="max-h-[560px] overflow-auto rounded-3xl shadow-md">
+        <table className="w-full border-collapse text-left text-sm" style={{ minWidth }}>
+          <thead>
+            <tr>
+              {columns.map((c) => (
+                <th
+                  key={c.key}
+                  className="sticky top-0 z-10 whitespace-nowrap bg-[#722f37] px-6 py-3 font-semibold text-white"
+                >
+                  {c.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {shown.length === 0 && (
+              <tr>
+                <td colSpan={columns.length} className="px-6 py-6 text-center text-[#4b5563]">
+                  {rows.length === 0 ? "No records yet." : "No matching records found."}
+                </td>
+              </tr>
+            )}
+            {shown.map((r, i) => {
+              const active = selected?.has(r[rowKey]);
+              const bg = active ? "bg-[#f6dbe3]" : i % 2 === 0 ? "bg-[#f3efec]" : "bg-white";
+              const delay = Math.min(i, 8) * 80;
+              return (
+                <tr
+                  key={r[rowKey]}
+                  aria-selected={onRowClick ? !!active : undefined}
+                  onClick={onRowClick ? () => onRowClick(r) : undefined}
+                  className={`border-b border-[#1f2937] text-[#4e3427] hover:bg-[#ebe0da] starting:translate-y-3 starting:opacity-0 ${bg} ${onRowClick ? "cursor-pointer select-none" : ""} ${seen ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+                  style={{
+                    transition: `opacity 500ms ease ${delay}ms, translate 500ms ease ${delay}ms, background-color 200ms ease`,
+                  }}
+                >
+                  {columns.map((c, ci) => (
+                    <td
+                      key={c.key}
+                      className={`whitespace-nowrap px-6 py-3 ${ci === 0 && active ? "shadow-[inset_4px_0_0_#722f37]" : ""}`}
+                    >
+                      {c.money ? <CountUp end={r[c.key]} prefix="$" /> : c.render ? c.render(r) : r[c.key]}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 export function Note({ note, className = "mt-3" }) {
   if (!note) return null;
   return (
@@ -126,71 +239,5 @@ export function Note({ note, className = "mt-3" }) {
     >
       {note.text}
     </p>
-  );
-}
-
-export function Toolbar({ children }) {
-  return <div className="mb-6 flex flex-wrap items-center gap-3">{children}</div>;
-}
-
-export function Modal({ open, ...props }) {
-  if (!open) return null;
-  return <ModalBody {...props} />;
-}
-
-function ModalBody({ onClose, title, children, maxWidth = "max-w-md" }) {
-  const [shown, setShown] = useState(false);
-  const closeRef = useRef(onClose);
-
-  useEffect(() => {
-    closeRef.current = onClose;
-  });
-
-  useEffect(() => {
-    const timer = setTimeout(() => setShown(true), 20);
-    const onKey = (e) => {
-      if (e.key === "Escape") closeRef.current();
-    };
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previous;
-    };
-  }, []);
-
-  return createPortal(
-    <div
-      onClick={() => closeRef.current()}
-      className={`fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm transition-opacity duration-300 ${
-        shown ? "opacity-100" : "opacity-0"
-      }`}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        onClick={(e) => e.stopPropagation()}
-        className={`max-h-[90vh] w-full ${maxWidth} overflow-y-auto rounded-3xl bg-white p-5 shadow-2xl transition-all duration-300 ease-out sm:p-6 ${
-          shown ? "translate-y-0 scale-100" : "translate-y-6 scale-95"
-        }`}
-      >
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <h3 className="text-lg font-semibold text-[#4e3427]">{title}</h3>
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={() => closeRef.current()}
-            className="cursor-pointer rounded-full p-1.5 text-[#4b5563] transition duration-300 hover:rotate-90 hover:bg-[#f3efec] hover:text-[#722f37]"
-          >
-            <FiX className="size-5" />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>,
-    document.body
   );
 }
