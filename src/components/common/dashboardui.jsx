@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { FiChevronDown, FiSearch, FiX } from "react-icons/fi";
 import CountUp, { useInView } from "./countup";
 import Reveal from "./reveal";
@@ -239,5 +240,52 @@ export function Note({ note, className = "mt-3" }) {
     >
       {note.text}
     </p>
+  );
+}
+
+export function Toolbar({ children }) {
+  return (
+    <Reveal animation="up" className="mb-6">
+      <div className="flex flex-wrap items-center gap-3">{children}</div>
+    </Reveal>
+  );
+}
+
+export function Modal({ open, onClose, title, children }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return createPortal(
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4 transition duration-300 starting:opacity-0"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl transition duration-300 starting:scale-95 starting:opacity-0"
+      >
+        <div className="mb-4 flex items-center justify-between">
+          <h3 className="text-lg font-semibold text-[#4e3427]">{title}</h3>
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={onClose}
+            className="cursor-pointer rounded-full p-1.5 text-[#4b5563] transition duration-300 hover:rotate-90 hover:bg-[#f3efec] hover:text-[#722f37]"
+          >
+            <FiX className="size-5" />
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>,
+    document.body
   );
 }
