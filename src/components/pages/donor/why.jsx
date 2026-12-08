@@ -85,7 +85,7 @@ export default function WhyChooseUs() {
 
         <div className="mt-16">
           <Reveal animation="zoom" delay={150}>
-            <div className="group mx-auto flex max-w-[779px] flex-col items-center gap-6 rounded-3xl bg-white p-8 text-center shadow-lg transition duration-500 hover:-translate-y-2 hover:shadow-2xl sm:flex-row sm:justify-between sm:text-left">
+            <div className="group mx-auto flex max-w-[779px] flex-col items-center gap-6 rounded-3xl bg-white p-8 text-center shadow-lg transition duration-500 hover:-translate-y-2 hover:shadow-2xl sm:flex-row sm:justify-between sm:text-start">
               <div className="flex flex-col items-center gap-4 sm:flex-row">
                 <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#fce4ee] text-[#b03360] transition duration-500 group-hover:scale-110">
                   <LuHeart className="size-8" />
@@ -104,7 +104,7 @@ export default function WhyChooseUs() {
                 className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#b03360] px-6 py-3 text-lg font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-[#8b1538] hover:shadow-xl"
               >
                 Donate Now
-                <LuArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
+                <LuArrowRight className="size-5 rtl:-scale-x-100 transition-transform duration-300 ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
               </Link>
             </div>
           </Reveal>

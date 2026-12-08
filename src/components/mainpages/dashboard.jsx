@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useLang } from "../common/language";
 import {
   FiHome,
   FiHeart,
@@ -49,6 +50,7 @@ const views = {
 };
 
 export default function DashboardPage() {
+  const { lang, rtl, toggle } = useLang();
   const [active, setActive] = useState("Overview");
   const [open, setOpen] = useState(false);
   const [unread, setUnread] = useState(true);
@@ -71,8 +73,8 @@ export default function DashboardPage() {
       />
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-[306px] overflow-y-auto bg-[#722f37] pb-8 pl-[22px] pr-6 pt-[27px] transition-transform duration-300 ${
-          open ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 start-0 z-40 w-[306px] overflow-y-auto bg-[#722f37] pb-8 ps-[22px] pe-6 pt-[27px] transition-transform duration-300 ${
+          open ? "translate-x-0" : rtl ? "translate-x-full" : "-translate-x-full"
         } lg:translate-x-0`}
       >
         <div className="flex items-center justify-between">
@@ -104,7 +106,7 @@ export default function DashboardPage() {
                   className={`flex h-12 w-full items-center gap-3 rounded-lg px-3 text-lg transition duration-300 ${
                     current
                       ? "bg-white text-[#722f37] shadow-md"
-                      : "text-white/90 hover:translate-x-1 hover:bg-white/10 hover:text-white"
+                      : "text-white/90 ltr:hover:translate-x-1 rtl:hover:-translate-x-1 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <Icon className="size-5 shrink-0" />
@@ -116,7 +118,7 @@ export default function DashboardPage() {
         </nav>
       </aside>
 
-      <div className="lg:pl-[306px]">
+      <div className="lg:ps-[306px]">
         <header className="sticky top-0 z-20 flex h-[70px] items-center justify-between bg-white px-4 shadow-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
@@ -133,9 +135,12 @@ export default function DashboardPage() {
           <div className="flex items-center gap-4 sm:gap-6">
             <button
               type="button"
+              onClick={toggle}
+              data-notranslate
+              aria-label={lang === "ur" ? "Switch to English" : "اردو میں تبدیل کریں"}
               className="flex h-[29px] items-center justify-center rounded-lg border border-[#111827] px-2.5 text-base font-medium text-[#111827] transition duration-300 hover:bg-[#111827] hover:text-white"
             >
-              AR
+              {lang === "ur" ? "EN" : "اردو"}
             </button>
             <button
               type="button"
@@ -145,7 +150,7 @@ export default function DashboardPage() {
             >
               <FiBell className="size-[22px]" />
               <span
-                className={`absolute -right-0.5 -top-1 size-2.5 rounded-full bg-red-500 transition-all duration-300 ${
+                className={`absolute -end-0.5 -top-1 size-2.5 rounded-full bg-red-500 transition-all duration-300 ${
                   unread ? "scale-100 opacity-100" : "scale-0 opacity-0"
                 }`}
               />

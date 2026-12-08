@@ -327,7 +327,7 @@ export default function Overview() {
               {shownTop.map((item) => (
                 <li
                   key={item.name}
-                  className="-mx-3 flex cursor-default items-center justify-between rounded-lg px-3 py-1 text-lg text-[#111827] transition duration-300 hover:translate-x-1 hover:bg-[#f3efec]"
+                  className="-mx-3 flex cursor-default items-center justify-between rounded-lg px-3 py-1 text-lg text-[#111827] transition duration-300 ltr:hover:translate-x-1 rtl:hover:-translate-x-1 hover:bg-[#f3efec]"
                 >
                   <span>{item.name}</span>
                   <span>

@@ -6,7 +6,7 @@ import Reveal from "../common/reveal";
 const initial = { email: "", password: "" };
 
 const field =
-  "h-[41px] w-full rounded-lg border border-[#111827] bg-white pl-10 text-lg text-[#111827] outline-none transition duration-300 placeholder:text-[#6b7280] hover:border-[#8b1538] focus:border-[#8b1538] focus:ring-4 focus:ring-[#8b1538]/15";
+  "h-[41px] w-full rounded-lg border border-[#111827] bg-white ps-10 text-lg text-[#111827] outline-none transition duration-300 placeholder:text-[#6b7280] hover:border-[#8b1538] focus:border-[#8b1538] focus:ring-4 focus:ring-[#8b1538]/15";
 
 export default function LoginPage() {
   const [form, setForm] = useState(initial);
@@ -57,7 +57,7 @@ export default function LoginPage() {
                     Email Address
                   </label>
                   <div className="relative">
-                    <FaEnvelope className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lg text-[#111827]" />
+                    <FaEnvelope className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-lg text-[#111827]" />
                     <input
                       id="email"
                       type="email"
@@ -67,7 +67,7 @@ export default function LoginPage() {
                       placeholder="Enter your email"
                       autoComplete="email"
                       required
-                      className={`${field} pr-4`}
+                      className={`${field} pe-4`}
                     />
                   </div>
                 </div>
@@ -82,7 +82,7 @@ export default function LoginPage() {
                     Password
                   </label>
                   <div className="relative">
-                    <FaLock className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lg text-[#111827]" />
+                    <FaLock className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-lg text-[#111827]" />
                     <input
                       id="password"
                       type={show ? "text" : "password"}
@@ -92,13 +92,13 @@ export default function LoginPage() {
                       placeholder="Enter your password"
                       autoComplete="current-password"
                       required
-                      className={`${field} pr-12`}
+                      className={`${field} pe-12`}
                     />
                     <button
                       type="button"
                       onClick={() => setShow(!show)}
                       aria-label={show ? "Hide password" : "Show password"}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-lg text-[#111827] transition duration-300 hover:scale-125 hover:text-[#8b1538]"
+                      className="absolute end-4 top-1/2 -translate-y-1/2 text-lg text-[#111827] transition duration-300 hover:scale-125 hover:text-[#8b1538]"
                     >
                       {show ? <FaEyeSlash /> : <FaEye />}
                     </button>
@@ -107,7 +107,7 @@ export default function LoginPage() {
               </Reveal>
 
               <Reveal animation="up" delay={450}>
-                <div className="mt-6.5 text-right">
+                <div className="mt-6.5 text-end">
                   <Link
                     to="/forgot-password"
                     className="text-base text-[#111827] transition duration-300 hover:text-[#8b1538] hover:underline"

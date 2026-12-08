@@ -102,7 +102,7 @@ const Funding = ({ percent }) => {
           style={{ width: `${value}%` }}
         />
       </div>
-      <p className="mt-1.5 text-right text-base text-[#4b5563]">{value.toFixed(1)}% funded</p>
+      <p className="mt-1.5 text-end text-base text-[#4b5563]">{value.toFixed(1)}% funded</p>
     </div>
   );
 };
@@ -130,7 +130,7 @@ const Active = () => {
                     alt={item.title}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <span className="absolute right-3 top-3 rounded-full bg-[#7b2d3c] px-3 py-1 text-sm font-semibold leading-4 text-white">
+                  <span className="absolute end-3 top-3 rounded-full bg-[#7b2d3c] px-3 py-1 text-sm font-semibold leading-4 text-white">
                     {item.badge}
                   </span>
                 </div>

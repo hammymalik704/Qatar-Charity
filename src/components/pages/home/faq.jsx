@@ -136,7 +136,7 @@ const Faq = () => {
           </div>
         </Reveal>
 
-        <Reveal animation="up" delay={300} className="mx-auto mt-16 max-w-[1160px] text-left">
+        <Reveal animation="up" delay={300} className="mx-auto mt-16 max-w-[1160px] text-start">
           <div
             key={tab}
             className="animate-[cardin_0.45s_ease-out_backwards] overflow-hidden rounded-3xl border border-black/5 bg-white shadow-[0_10px_40px_rgba(0,0,0,0.08)]"
@@ -152,7 +152,7 @@ const Faq = () => {
                 >
                   <button
                     onClick={() => toggle(index)}
-                    className={`flex w-full items-center justify-between gap-4 px-5 pt-6 text-left transition-[padding] duration-300 sm:px-8 sm:pt-7 ${
+                    className={`flex w-full items-center justify-between gap-4 px-5 pt-6 text-start transition-[padding] duration-300 sm:px-8 sm:pt-7 ${
                       open ? "pb-5" : "pb-6 sm:pb-7"
                     }`}
                   >
@@ -192,7 +192,7 @@ const Faq = () => {
         <Reveal animation="up" className="mx-auto mt-16 max-w-[1160px]">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#821439] to-[#b82e5d] px-6 py-14 text-center shadow-[0_30px_60px_rgba(139,21,56,0.25)]">
             <div className="pointer-events-none absolute -right-[73px] -top-[73px] h-[146px] w-[146px] rounded-full bg-white/15" />
-            <div className="pointer-events-none absolute -bottom-16 -left-16 h-32 w-32 rounded-full bg-white/10" />
+            <div className="pointer-events-none absolute -bottom-16 -start-16 h-32 w-32 rounded-full bg-white/10" />
 
             <div className="relative">
               <h3 className="text-2xl font-bold text-white sm:text-3xl">Still have questions?</h3>

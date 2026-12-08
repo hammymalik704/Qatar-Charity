@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FiUsers, FiMenu, FiX } from "react-icons/fi";
+import { useLang } from "./language";
 
 const links = [
   { name: "Home", path: "/" },
@@ -11,6 +12,7 @@ const links = [
 ];
 
 const Navbar = () => {
+  const { lang, toggle } = useLang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -23,7 +25,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
+      className={`fixed start-0 top-0 z-50 w-full transition-all duration-300 ${
         scrolled || open ? "bg-[#6f1030]/95 shadow-lg backdrop-blur" : "bg-transparent"
       }`}
     >
@@ -67,8 +69,14 @@ const Navbar = () => {
           >
             Dashboard
           </Link>
-          <button className="rounded-md border border-white/80 px-3 py-1 text-[15px] font-medium text-white transition hover:bg-white/10">
-            AR
+          <button
+            type="button"
+            onClick={toggle}
+            data-notranslate
+            aria-label={lang === "ur" ? "Switch to English" : "اردو میں تبدیل کریں"}
+            className="rounded-md border border-white/80 px-3 py-1 text-[15px] font-medium text-white transition hover:bg-white/10"
+          >
+            {lang === "ur" ? "EN" : "اردو"}
           </button>
         </div>
 
@@ -106,7 +114,15 @@ const Navbar = () => {
             <Link to="/dashboard" onClick={() => setOpen(false)} className="flex-1 rounded-lg bg-gradient-to-r from-[#3fb950] to-[#7ed957] px-5 py-3 text-center font-medium text-white">
               Dashboard
             </Link>
-            <button className="rounded-md border border-white/80 px-4 py-3 font-medium text-white">AR</button>
+            <button
+              type="button"
+              onClick={toggle}
+              data-notranslate
+              aria-label={lang === "ur" ? "Switch to English" : "اردو میں تبدیل کریں"}
+              className="rounded-md border border-white/80 px-4 py-3 font-medium text-white"
+            >
+              {lang === "ur" ? "EN" : "اردو"}
+            </button>
           </div>
         </div>
       </div>

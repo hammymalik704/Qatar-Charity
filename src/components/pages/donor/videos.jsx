@@ -19,7 +19,7 @@ export default function Videos() {
             </div>
           </Reveal>
           <Reveal animation="up" delay={150}>
-            <h2 className="mt-4 text-3xl font-bold text-[#111827] sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold text-[#111827] sm:text-4xl rtl:flex rtl:flex-row-reverse rtl:flex-wrap rtl:justify-center rtl:gap-x-3">
               Witness the <span className="text-[#b03360]">Difference</span>
             </h2>
           </Reveal>

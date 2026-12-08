@@ -118,7 +118,7 @@ export default function GetInTouch() {
 
               <div className="flex flex-col gap-6 p-8 lg:pb-[170px]">
                 <div className="relative">
-                  <FaUser className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base text-[#94a3b8]" />
+                  <FaUser className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-base text-[#94a3b8]" />
                   <input
                     type="text"
                     name="name"
@@ -126,12 +126,12 @@ export default function GetInTouch() {
                     onChange={change}
                     placeholder="Your Full Name"
                     required
-                    className={`${field} pl-10 pr-4`}
+                    className={`${field} ps-10 pe-4`}
                   />
                 </div>
 
                 <div className="relative">
-                  <FaEnvelope className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base text-[#94a3b8]" />
+                  <FaEnvelope className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-base text-[#94a3b8]" />
                   <input
                     type="email"
                     name="email"
@@ -139,7 +139,7 @@ export default function GetInTouch() {
                     onChange={change}
                     placeholder="Your Email Address"
                     required
-                    className={`${field} pl-10 pr-4`}
+                    className={`${field} ps-10 pe-4`}
                   />
                 </div>
 
@@ -161,7 +161,7 @@ export default function GetInTouch() {
                 </select>
 
                 <div className="relative">
-                  <FaHeading className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-lg sm:text-xl text-[#94a3b8]" />
+                  <FaHeading className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-lg sm:text-xl text-[#94a3b8]" />
                   <input
                     type="text"
                     name="subject"
@@ -169,7 +169,7 @@ export default function GetInTouch() {
                     onChange={change}
                     placeholder="Subject"
                     required
-                    className={`${field} pl-10 pr-4`}
+                    className={`${field} ps-10 pe-4`}
                   />
                 </div>
 
@@ -254,7 +254,7 @@ export default function GetInTouch() {
                       <Link
                         key={item.title}
                         to={item.to}
-                        className="group flex items-center gap-4 rounded-xl p-4 transition duration-300 hover:translate-x-1 hover:bg-[#fdf2f6]"
+                        className="group flex items-center gap-4 rounded-xl p-4 transition duration-300 ltr:hover:translate-x-1 rtl:hover:-translate-x-1 hover:bg-[#fdf2f6]"
                       >
                         <div className="flex size-[42px] shrink-0 items-center justify-center rounded-full bg-[#f9d3e4] text-[#8b1538] transition duration-300 group-hover:scale-110 group-hover:bg-[#8b1538] group-hover:text-white">
                           <Icon className="text-lg" />

@@ -30,7 +30,7 @@ export default function Sandi() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <Reveal animation="left">
-              <h2 className="text-4xl font-extrabold text-[#4e3427] sm:text-5xl">
+              <h2 className="text-4xl font-extrabold text-[#4e3427] sm:text-5xl rtl:flex rtl:flex-row-reverse rtl:flex-wrap rtl:gap-x-3">
                 What is <span className="text-[#8b1538]">Sandi?</span>
               </h2>
             </Reveal>

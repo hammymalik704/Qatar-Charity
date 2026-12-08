@@ -42,12 +42,12 @@ const card =
 const fieldBase =
   "w-full rounded-xl border border-[#e0d6d1] bg-white text-lg text-[#111827] outline-none transition duration-300 placeholder:text-[#8a7f7b] hover:border-[#c9a5a8] focus:border-[#722f37] focus:ring-4 focus:ring-[#722f37]/10";
 
-const inputClass = `${fieldBase} h-12 sm:h-[50px] pl-12 pr-4`;
+const inputClass = `${fieldBase} h-12 sm:h-[50px] ps-12 pe-4`;
 
-const selectClass = `${fieldBase} h-[47px] cursor-pointer appearance-none pl-5 pr-12 text-lg sm:text-xl`;
+const selectClass = `${fieldBase} h-[47px] cursor-pointer appearance-none ps-5 pe-12 text-lg sm:text-xl`;
 
 const iconClass =
-  "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg sm:text-xl text-[#8a7f7b]";
+  "pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-lg sm:text-xl text-[#8a7f7b]";
 
 function Title({ icon: Icon, children }) {
   return (
@@ -77,7 +77,7 @@ function Select({ name, value, onChange, placeholder, options }) {
           </option>
         ))}
       </select>
-      <LuChevronDown className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-[#111827]" />
+      <LuChevronDown className="pointer-events-none absolute end-4 top-1/2 size-5 -translate-y-1/2 text-[#111827]" />
     </div>
   );
 }
@@ -466,7 +466,7 @@ export default function ConsultModal({ open, onClose }) {
                     processed for the purpose of handling this request.
                   </span>
                 </label>
-                <p className="mt-3 flex items-center gap-2 pl-7 text-sm text-[#8a7f7b]">
+                <p className="mt-3 flex items-center gap-2 ps-7 text-sm text-[#8a7f7b]">
                   <LuScale className="size-4 shrink-0" />
                   Your details are kept confidential and won't be shared
                   without permission.
@@ -493,7 +493,7 @@ export default function ConsultModal({ open, onClose }) {
                     type="submit"
                     className="group inline-flex h-[49px] items-center justify-center gap-3 self-center rounded-xl bg-[#722f37] px-5 sm:px-8 text-lg font-medium text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#8b1538] hover:shadow-xl sm:self-auto"
                   >
-                    <LuSend className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1" />
+                    <LuSend className="size-5 rtl:-scale-x-100 transition-transform duration-300 group-hover:-translate-y-0.5 ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                     Submit via WhatsApp
                   </button>
                 </div>

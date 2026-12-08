@@ -130,7 +130,7 @@ const Platform = () => {
           {groups.map((item) => (
             <Reveal key={item.title} animation={item.animation} delay={item.delay} className="h-full">
               <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/5 bg-white p-8 shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(139,21,56,0.14)]">
-                <span className="pointer-events-none absolute right-3 top-10 h-7 w-[53px] bg-[#8b1538]/10 transition-transform duration-500 [clip-path:polygon(50%_0,100%_100%,0_100%)] group-hover:scale-125" />
+                <span className="pointer-events-none absolute end-3 top-10 h-7 w-[53px] bg-[#8b1538]/10 transition-transform duration-500 [clip-path:polygon(50%_0,100%_100%,0_100%)] group-hover:scale-125" />
 
                 <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#f7e8ed] text-[#8b1538] transition-all duration-300 group-hover:scale-105 group-hover:bg-[#8b1538] group-hover:text-white">
                   <item.icon size={32} />
@@ -189,7 +189,7 @@ const Platform = () => {
                 <div className="mt-6 space-y-5">
                   {banner.map((point, index) => (
                     <Reveal key={point} animation="right" delay={300 + index * 120}>
-                      <div className="flex w-fit items-center gap-3 text-base text-white transition-transform duration-300 hover:translate-x-1.5 sm:text-lg">
+                      <div className="flex w-fit items-center gap-3 text-base text-white transition-transform duration-300 ltr:hover:translate-x-1.5 rtl:hover:-translate-x-1.5 sm:text-lg">
                         <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white/70">
                           <FiCheck size={14} strokeWidth={3} />
                         </span>

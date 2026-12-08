@@ -191,7 +191,7 @@ export default function Donations() {
           </div>
 
           <div className="max-h-[560px] overflow-auto rounded-xl shadow-sm">
-            <table className="w-full min-w-[860px] table-fixed text-left">
+            <table className="w-full min-w-[860px] table-fixed text-start">
               <thead>
                 <tr>
                   {heads.map((head) => (

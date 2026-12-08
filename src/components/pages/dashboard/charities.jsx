@@ -104,7 +104,7 @@ export default function Charities() {
           setFile(e.target.files?.[0] || null);
           setErr(null);
           }}
-          className="mt-4 block w-full cursor-pointer rounded-lg border border-[#d1d5db] bg-white px-3 py-[7px] text-[15px] leading-[22px] text-[#111827] transition duration-300 hover:border-[#722f37] focus:outline-none focus:ring-2 focus:ring-[#722f37]/20 file:mr-1 file:cursor-pointer file:border-0 file:bg-transparent file:p-0 file:text-[15px] file:text-[#111827]"
+          className="mt-4 block w-full cursor-pointer rounded-lg border border-[#d1d5db] bg-white px-3 py-[7px] text-[15px] leading-[22px] text-[#111827] transition duration-300 hover:border-[#722f37] focus:outline-none focus:ring-2 focus:ring-[#722f37]/20 file:me-1 file:cursor-pointer file:border-0 file:bg-transparent file:p-0 file:text-[15px] file:text-[#111827]"
         />
 
         <Note note={err} />

@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 const hidden = {
   up: "translate-y-10 opacity-0",
   down: "-translate-y-10 opacity-0",
-  left: "translate-x-10 opacity-0",
-  right: "-translate-x-10 opacity-0",
+  left: "translate-x-10 opacity-0 rtl:-translate-x-10",
+  right: "-translate-x-10 opacity-0 rtl:translate-x-10",
   zoom: "scale-90 opacity-0",
   fade: "opacity-0",
 };

@@ -64,7 +64,7 @@ export default function Authority() {
       <div className="space-y-6">
         <Panel title="Campaign Approvals">
           <div className="mb-4 flex flex-wrap items-center justify-end gap-3">
-            <div className="mr-auto">
+            <div className="me-auto">
               {note ? (
                 <Note note={note} className="" />
               ) : (
@@ -86,7 +86,7 @@ export default function Authority() {
           <div className="space-y-3">
             {alerts.map((a, i) => (
               <Reveal key={a.id} animation="up" delay={i * 100}>
-                <div className={`rounded-lg px-3 py-3 text-base transition duration-300 hover:translate-x-1 hover:shadow-md ${tones[a.tone]}`}>
+                <div className={`rounded-lg px-3 py-3 text-base transition duration-300 ltr:hover:translate-x-1 rtl:hover:-translate-x-1 hover:shadow-md ${tones[a.tone]}`}>
                   {a.text}
                 </div>
               </Reveal>

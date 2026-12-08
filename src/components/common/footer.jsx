@@ -26,7 +26,7 @@ const policies = [
 ];
 
 const linkClass =
-  "inline-block text-[17px] leading-7 text-[#cbd5e1] transition-all duration-300 hover:translate-x-1 hover:text-white";
+  "inline-block text-[17px] leading-7 text-[#cbd5e1] transition-all duration-300 ltr:hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-white";
 
 const Footer = () => {
   const [email, setEmail] = useState("");

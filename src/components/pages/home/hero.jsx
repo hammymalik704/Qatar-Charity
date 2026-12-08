@@ -114,7 +114,7 @@ const Hero = () => {
           </div>
 
           <div className="relative w-full">
-            <div className="pointer-events-none absolute -right-8 top-16 hidden h-24 w-24 rounded-full bg-white/10 md:block" />
+            <div className="pointer-events-none absolute -end-8 top-16 hidden h-24 w-24 rounded-full bg-white/10 md:block" />
             <div className="pointer-events-none absolute -bottom-[117px] -right-[91px] hidden h-40 w-40 rounded-full bg-white/10 md:block" />
 
             <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/20 shadow-2xl">
@@ -142,7 +142,7 @@ const Hero = () => {
             onClick={prev}
             className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
           >
-            <FiChevronLeft size={20} />
+            <FiChevronLeft size={20} className="rtl:rotate-180" />
           </button>
           <div className="flex items-center gap-2">
             {slides.map((_, index) => (
@@ -159,7 +159,7 @@ const Hero = () => {
             onClick={next}
             className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
           >
-            <FiChevronRight size={20} />
+            <FiChevronRight size={20} className="rtl:rotate-180" />
           </button>
         </div>
       </section>

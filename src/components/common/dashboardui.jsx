@@ -53,7 +53,7 @@ export function SelectBox({ id, value, onChange, options }) {
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`${inputClass} cursor-pointer appearance-none pr-10`}
+        className={`${inputClass} cursor-pointer appearance-none pe-10`}
       >
         {options.map((o) => (
           <option key={o} value={o}>
@@ -61,7 +61,7 @@ export function SelectBox({ id, value, onChange, options }) {
           </option>
         ))}
       </select>
-      <FiChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#1e293b]" />
+      <FiChevronDown className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-[#1e293b]" />
     </div>
   );
 }
@@ -73,20 +73,20 @@ export function TableToolbar({ query, onQuery, filters = [], shown, total, onCle
     <Reveal animation="down" className="mb-4">
       <div className="grid gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center">
         <div className="relative lg:w-72">
-          <FiSearch className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#6b7280]" />
+          <FiSearch className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-[#6b7280]" />
           <input
             type="text"
             value={query}
             onChange={(e) => onQuery(e.target.value)}
             placeholder={placeholder}
             aria-label="Search table"
-            className={`${inputClass} pl-9 pr-9`}
+            className={`${inputClass} ps-9 pe-9`}
           />
           <button
             type="button"
             onClick={() => onQuery("")}
             aria-label="Clear search"
-            className={`absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-[#4b5563] transition duration-300 hover:rotate-90 hover:bg-[#f3efec] hover:text-[#722f37] ${
+            className={`absolute end-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-[#4b5563] transition duration-300 hover:rotate-90 hover:bg-[#f3efec] hover:text-[#722f37] ${
               query ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
           >
@@ -108,7 +108,7 @@ export function TableToolbar({ query, onQuery, filters = [], shown, total, onCle
           );
         })}
 
-        <div className="flex items-center justify-between gap-3 sm:col-span-2 lg:ml-auto lg:justify-end">
+        <div className="flex items-center justify-between gap-3 sm:col-span-2 lg:ms-auto lg:justify-end">
           <p className="text-sm text-[#4b5563]">
             Showing {shown} of {total}
           </p>
@@ -177,7 +177,7 @@ export function DataTable({
       )}
 
       <div ref={ref} className="max-h-[560px] overflow-auto rounded-3xl shadow-md">
-        <table className="w-full border-collapse text-left text-sm" style={{ minWidth }}>
+        <table className="w-full border-collapse text-start text-sm" style={{ minWidth }}>
           <thead>
             <tr>
               {columns.map((c) => (

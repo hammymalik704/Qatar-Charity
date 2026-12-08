@@ -71,7 +71,7 @@ const Process = () => {
                   >
                     <step.icon size={32} />
                   </div>
-                  <span className="absolute -left-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#8b1538] bg-white text-sm font-bold text-[#8b1538] shadow-md transition-transform duration-300 group-hover:scale-110">
+                  <span className="absolute -start-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#8b1538] bg-white text-sm font-bold text-[#8b1538] shadow-md transition-transform duration-300 group-hover:scale-110">
                     {step.number}
                   </span>
                 </div>
@@ -95,7 +95,7 @@ const Process = () => {
               <div className="mt-5 space-y-3.5">
                 {points.map((item, index) => (
                   <Reveal key={item} animation="right" delay={index * 120}>
-                    <div className="flex w-fit items-center gap-2.5 text-base text-[#4e3427] transition-transform duration-300 hover:translate-x-1.5 sm:text-[17px]">
+                    <div className="flex w-fit items-center gap-2.5 text-base text-[#4e3427] transition-transform duration-300 ltr:hover:translate-x-1.5 rtl:hover:-translate-x-1.5 sm:text-[17px]">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f3e4e8]">
                         <FaCheckCircle size={14} className="text-[#8b1538]" />
                       </span>

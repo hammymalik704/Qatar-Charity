@@ -12,15 +12,15 @@ import Reveal from "../common/reveal";
 const initial = { name: "", email: "", password: "", confirm: "" };
 
 const field =
-  "h-[41px] w-full rounded-lg border border-[#111827] bg-white pl-10 text-lg text-[#111827] outline-none transition duration-300 placeholder:text-[#6b7280] hover:border-[#8b1538] focus:border-[#8b1538] focus:ring-4 focus:ring-[#8b1538]/15";
+  "h-[41px] w-full rounded-lg border border-[#111827] bg-white ps-10 text-lg text-[#111827] outline-none transition duration-300 placeholder:text-[#6b7280] hover:border-[#8b1538] focus:border-[#8b1538] focus:ring-4 focus:ring-[#8b1538]/15";
 
 const label = "mb-2 block text-lg font-semibold leading-7 text-[#111827]";
 
 const icon =
-  "pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lg text-[#111827]";
+  "pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-lg text-[#111827]";
 
 const eye =
-  "absolute right-4 top-1/2 -translate-y-1/2 text-lg text-[#111827] transition duration-300 hover:scale-125 hover:text-[#8b1538]";
+  "absolute end-4 top-1/2 -translate-y-1/2 text-lg text-[#111827] transition duration-300 hover:scale-125 hover:text-[#8b1538]";
 
 export default function SignupPage() {
   const [form, setForm] = useState(initial);
@@ -88,7 +88,7 @@ export default function SignupPage() {
                       placeholder="Enter your full name"
                       autoComplete="name"
                       required
-                      className={`${field} pr-4`}
+                      className={`${field} pe-4`}
                     />
                   </div>
                 </div>
@@ -110,7 +110,7 @@ export default function SignupPage() {
                       placeholder="Enter your email"
                       autoComplete="email"
                       required
-                      className={`${field} pr-4`}
+                      className={`${field} pe-4`}
                     />
                   </div>
                 </div>
@@ -132,7 +132,7 @@ export default function SignupPage() {
                       placeholder="Enter your password"
                       autoComplete="new-password"
                       required
-                      className={`${field} pr-12`}
+                      className={`${field} pe-12`}
                     />
                     <button
                       type="button"
@@ -162,7 +162,7 @@ export default function SignupPage() {
                       placeholder="Confirm your password"
                       autoComplete="new-password"
                       required
-                      className={`${field} pr-12`}
+                      className={`${field} pe-12`}
                     />
                     <button
                       type="button"

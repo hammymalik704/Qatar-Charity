@@ -119,7 +119,7 @@ export default function DonorHero() {
                     className="group inline-flex items-center gap-3 rounded-xl bg-linear-to-r from-[#b82e5d] to-[#8b1538] px-5 sm:px-8 py-3 sm:py-4 text-lg sm:text-xl font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:from-[#c93668] hover:to-[#a01b48] hover:shadow-2xl"
                   >
                     {slide.primary.label}
-                    <LuArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
+                    <LuArrowRight className="size-5 rtl:-scale-x-100 transition-transform duration-300 ltr:group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                   </Link>
                   <Link
                     to={slide.secondary.to}
