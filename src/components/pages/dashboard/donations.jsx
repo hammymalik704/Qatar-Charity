@@ -163,6 +163,33 @@ export default function Donations() {
             />
           </div>
 
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            {filters.map((item) => {
+              const on = filter === item.status;
+              return (
+                <button
+                  key={item.status}
+                  type="button"
+                  onClick={() => setFilter(on ? null : item.status)}
+                  className={`h-10 rounded-lg px-4 text-base text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 ${
+                    item.color
+                  } ${on ? "ring-2 ring-offset-2" : ""}`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setFilter(null)}
+              className={`text-sm font-medium text-[#722f37] underline transition-all duration-300 hover:text-[#8b1538] ${
+                filter ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              Clear filter
+            </button>
+          </div>
+
           <div className="max-h-[560px] overflow-auto rounded-xl shadow-sm">
             <table className="w-full min-w-[860px] table-fixed text-left">
               <thead>
@@ -197,40 +224,6 @@ export default function Donations() {
                 ))}
               </tbody>
             </table>
-          </div>
-        </div>
-      </Reveal>
-
-      <Reveal animation="up" delay={200} className="mt-6">
-        <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
-          <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
-            Filter Donations
-          </h3>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            {filters.map((item) => {
-              const on = filter === item.status;
-              return (
-                <button
-                  key={item.status}
-                  type="button"
-                  onClick={() => setFilter(on ? null : item.status)}
-                  className={`h-10 rounded-lg px-4 text-base text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 ${
-                    item.color
-                  } ${on ? "ring-2 ring-offset-2" : ""}`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              onClick={() => setFilter(null)}
-              className={`text-sm font-medium text-[#722f37] underline transition-all duration-300 hover:text-[#8b1538] ${
-                filter ? "opacity-100" : "pointer-events-none opacity-0"
-              }`}
-            >
-              Clear filter
-            </button>
           </div>
         </div>
       </Reveal>

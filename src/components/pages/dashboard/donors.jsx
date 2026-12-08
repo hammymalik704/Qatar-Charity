@@ -334,6 +334,23 @@ export default function Donors() {
             />
           </div>
 
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="h-10 rounded-lg bg-[#722f37] px-4 text-base text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:bg-[#8b1538] hover:shadow-lg active:translate-y-0"
+            >
+              Add New Donor
+            </button>
+            <button
+              type="button"
+              onClick={exportReport}
+              className="h-10 rounded-lg bg-[#00a844] px-4 text-base text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:bg-[#008f3a] hover:shadow-lg active:translate-y-0"
+            >
+              {exported ? "Report Downloaded" : "Export Donor Report"}
+            </button>
+          </div>
+
           <div className="max-h-[560px] overflow-auto rounded-xl shadow-sm">
             <table className="w-full min-w-[820px] table-fixed text-left">
               <thead>
@@ -364,30 +381,6 @@ export default function Donors() {
                 ))}
               </tbody>
             </table>
-          </div>
-        </div>
-      </Reveal>
-
-      <Reveal animation="up" delay={200} className="mt-6">
-        <div className="rounded-3xl bg-white p-6 shadow-md transition duration-500 hover:shadow-xl">
-          <h3 className="text-lg font-semibold leading-7 text-[#4e3427]">
-            Donor Management
-          </h3>
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="h-10 rounded-lg bg-[#722f37] text-base text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:bg-[#8b1538] hover:shadow-lg active:translate-y-0"
-            >
-              Add New Donor
-            </button>
-            <button
-              type="button"
-              onClick={exportReport}
-              className="h-10 rounded-lg bg-[#00a844] text-base text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:bg-[#008f3a] hover:shadow-lg active:translate-y-0"
-            >
-              {exported ? "Report Downloaded" : "Export Donor Report"}
-            </button>
           </div>
         </div>
       </Reveal>
